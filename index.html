@@ -700,8 +700,9 @@
     (function () {
       const STORAGE_KEY_API_URL = "meu_closet_api_url";
       let ultimaUrlQrRenderizada = "";
+      let agendado = false;
 
-      function extrairUrlDireta(textoPreview, usuarioLinkTexto) {
+      function extrairUrlDireta() {
         const apiSalva = (localStorage.getItem(STORAGE_KEY_API_URL) || "").trim();
         if (apiSalva) {
           try {
@@ -714,17 +715,9 @@
           }
         }
 
-        const fontes = [
-          (textoPreview || "").replace(/^Link direto pronto:\s*/i, "").trim(),
-          (usuarioLinkTexto || "").trim()
-        ];
-
-        for (const candidato of fontes) {
-          if (/^https?:\/\/\S+/i.test(candidato)) {
-            return candidato;
-          }
-        }
-        return "";
+        const usuarioLinkEl = document.getElementById("usuarioLinkDiretoTexto");
+        const candidato = (usuarioLinkEl ? usuarioLinkEl.textContent : "").trim();
+        return /^https?:\/\/\S+/i.test(candidato) ? candidato : "";
       }
 
       function renderizarCanvasQr(canvas, placeholder, url, tamanhoPx) {
@@ -774,19 +767,8 @@
       }
 
       function sincronizarQrCodesComConexao() {
-        const previewEl = document.getElementById("linkDiretoPreview");
-        const usuarioLinkEl = document.getElementById("usuarioLinkDiretoTexto");
-        const urlDireta = extrairUrlDireta(
-          previewEl ? previewEl.textContent : "",
-          usuarioLinkEl ? usuarioLinkEl.textContent : ""
-        );
-
-        if (previewEl) {
-          previewEl.textContent = urlDireta
-            ? "QR Code pronto para escanear em outros aparelhos:"
-            : "Acesso rápido para outros aparelhos: conecte o estúdio para gerar o QR Code";
-        }
-
+        agendado = false;
+        const urlDireta = extrairUrlDireta();
         if (urlDireta === ultimaUrlQrRenderizada) return;
         ultimaUrlQrRenderizada = urlDireta;
 
@@ -805,25 +787,24 @@
         );
       }
 
+      function agendarSincronizacao() {
+        if (agendado) return;
+        agendado = true;
+        setTimeout(sincronizarQrCodesComConexao, 150);
+      }
+
       document.addEventListener("DOMContentLoaded", function () {
         sincronizarQrCodesComConexao();
 
-        const alvos = [
-          document.getElementById("linkDiretoPreview"),
-          document.getElementById("usuarioLinkDiretoTexto"),
-          document.getElementById("badgeStatusConexao")
-        ].filter(Boolean);
-
-        if (alvos.length && typeof MutationObserver !== "undefined") {
+        const badgeStatus = document.getElementById("badgeStatusConexao");
+        if (badgeStatus && typeof MutationObserver !== "undefined") {
           const observer = new MutationObserver(function () {
-            sincronizarQrCodesComConexao();
+            agendarSincronizacao();
           });
-          alvos.forEach(function (el) {
-            observer.observe(el, {
-              childList: true,
-              characterData: true,
-              subtree: true
-            });
+          observer.observe(badgeStatus, {
+            childList: true,
+            characterData: true,
+            subtree: true
           });
         }
 
