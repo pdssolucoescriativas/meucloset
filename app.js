@@ -549,21 +549,338 @@ function gerarLinkDiretoApi(apiUrl) {
   }
 }
 
+/* Gerador local de QR Code (Byte mode, correção L, até ~2953 bytes) sem rede externa */
+const _QR_LOCAL = (() => {
+  const EXP = new Uint8Array(256);
+  const LOG = new Uint8Array(256);
+  let x = 1;
+  for (let i = 0; i < 255; i++) {
+    EXP[i] = x;
+    LOG[x] = i;
+    x <<= 1;
+    if (x & 0x100) x ^= 0x11d;
+  }
+  EXP[255] = EXP[0];
+
+  const gfMul = (a, b) => (a && b ? EXP[(LOG[a] + LOG[b]) % 255] : 0);
+
+  function rsGenerator(nsym) {
+    let poly = [1];
+    for (let i = 0; i < nsym; i++) {
+      const next = new Array(poly.length + 1).fill(0);
+      for (let j = 0; j < poly.length; j++) {
+        next[j] ^= poly[j];
+        next[j + 1] ^= gfMul(poly[j], EXP[i]);
+      }
+      poly = next;
+    }
+    return poly;
+  }
+
+  function rsEncode(data, nsym) {
+    const gen = rsGenerator(nsym);
+    const res = new Array(nsym).fill(0);
+    for (let i = 0; i < data.length; i++) {
+      const factor = data[i] ^ res[0];
+      res.shift();
+      res.push(0);
+      for (let j = 0; j < nsym; j++) {
+        res[j] ^= gfMul(gen[j], factor);
+      }
+    }
+    return res;
+  }
+
+  const EC_L = [
+    null,
+    [1, 19, 7], [1, 34, 10], [1, 55, 15], [1, 80, 20], [1, 108, 26],
+    [2, 68, 18], [2, 78, 20], [2, 97, 24], [2, 116, 30], [2, 68, 18],
+    [4, 81, 20], [2, 92, 24], [4, 107, 26], [3, 115, 30], [5, 87, 22],
+    [5, 98, 24], [1, 107, 28], [5, 120, 30], [3, 113, 28], [3, 107, 28],
+    [4, 116, 28], [2, 111, 28], [4, 121, 30], [6, 117, 30], [8, 106, 26],
+    [10, 114, 28], [8, 122, 30], [3, 117, 30], [7, 116, 30], [5, 115, 30],
+    [13, 115, 30], [17, 115, 30], [17, 115, 30], [13, 115, 30], [12, 121, 30],
+    [6, 121, 30], [17, 122, 30], [4, 122, 30], [20, 117, 30], [19, 118, 30]
+  ];
+
+  const ALIGN_CENTERS = [
+    null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
+    [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50], [6, 30, 54], [6, 32, 58], [6, 34, 62],
+    [6, 26, 46, 66], [6, 26, 48, 70], [6, 26, 50, 74], [6, 30, 54, 78], [6, 30, 56, 82], [6, 30, 58, 86], [6, 34, 62, 90]
+  ];
+
+  const BCH_FORMAT = 0x537;
+  const BCH_VERSION = 0x1f25;
+
+  function bchEncode(data, poly, bits) {
+    let reg = data << bits;
+    const msb = 1 << (bits + (32 - Math.clz32(poly)) - 1);
+    for (let i = bits + (32 - Math.clz32(poly)) - 1; i >= bits; i--) {
+      if ((reg >> i) & 1) {
+        reg ^= poly << (i - bits);
+      }
+    }
+    return ((data << bits) | reg) & ((1 << (bits + (32 - Math.clz32(poly)))) - 1);
+  }
+
+  function escolherVersao(byteLen) {
+    for (let v = 1; v <= 20; v++) {
+      const [blocks, dataPerBlock, ecPerBlock] = EC_L[v];
+      const totalDataBits = blocks * dataPerBlock * 8;
+      const countBits = v <= 9 ? 8 : 16;
+      const neededBits = 4 + countBits + byteLen * 8;
+      if (neededBits <= totalDataBits) {
+        return { version: v, blocks, dataPerBlock, ecPerBlock, totalDataBits, countBits };
+      }
+    }
+    return null;
+  }
+
+  function montarMatriz(text) {
+    const bytes = new TextEncoder().encode(text);
+    const info = escolherVersao(bytes.length);
+    if (!info) return null;
+
+    const { version, blocks, dataPerBlock, ecPerBlock, totalDataBits, countBits } = info;
+    const bits = [];
+    const pushBits = (val, len) => {
+      for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+    };
+
+    pushBits(0b0100, 4);
+    pushBits(bytes.length, countBits);
+    for (let i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
+
+    const remBits = totalDataBits - bits.length;
+    pushBits(0, Math.min(4, remBits));
+    while (bits.length % 8 !== 0) bits.push(0);
+
+    const dataBytes = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let b = 0;
+      for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+      dataBytes.push(b);
+    }
+    const totalDataBytes = totalDataBits / 8;
+    let padToggle = 0;
+    while (dataBytes.length < totalDataBytes) {
+      dataBytes.push(padToggle ? 0x11 : 0xec);
+      padToggle ^= 1;
+    }
+
+    const dataChunks = [];
+    const ecChunks = [];
+    for (let b = 0; b < blocks; b++) {
+      const chunk = dataBytes.slice(b * dataPerBlock, (b + 1) * dataPerBlock);
+      dataChunks.push(chunk);
+      ecChunks.push(rsEncode(chunk, ecPerBlock));
+    }
+
+    const finalBytes = [];
+    for (let i = 0; i < dataPerBlock; i++) {
+      for (let b = 0; b < blocks; b++) finalBytes.push(dataChunks[b][i]);
+    }
+    for (let i = 0; i < ecPerBlock; i++) {
+      for (let b = 0; b < blocks; b++) finalBytes.push(ecChunks[b][i]);
+    }
+
+    const size = version * 4 + 17;
+    const grid = Array.from({ length: size }, () => new Int8Array(size));
+    const fixed = Array.from({ length: size }, () => new Uint8Array(size));
+
+    const setFixed = (r, c, val) => {
+      if (r >= 0 && r < size && c >= 0 && c < size) {
+        grid[r][c] = val ? 1 : 0;
+        fixed[r][c] = 1;
+      }
+    };
+
+    const drawFinder = (r0, c0) => {
+      for (let r = -1; r <= 7; r++) {
+        for (let c = -1; c <= 7; c++) {
+          const inOuter = r === -1 || r === 7 || c === -1 || c === 7;
+          const inRim = r === 0 || r === 6 || c === 0 || c === 6;
+          const inCore = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+          const dark = !inOuter && (inRim || inCore);
+          setFixed(r0 + r, c0 + c, dark ? 1 : 0);
+        }
+      }
+    };
+
+    drawFinder(0, 0);
+    drawFinder(0, size - 7);
+    drawFinder(size - 7, 0);
+
+    for (let i = 8; i < size - 8; i++) {
+      setFixed(6, i, i % 2 === 0 ? 1 : 0);
+      setFixed(i, 6, i % 2 === 0 ? 1 : 0);
+    }
+
+    const centers = ALIGN_CENTERS[version] || [];
+    for (let i = 0; i < centers.length; i++) {
+      for (let j = 0; j < centers.length; j++) {
+        const cr = centers[i];
+        const cc = centers[j];
+        if ((cr < 9 && cc < 9) || (cr < 9 && cc > size - 10) || (cr > size - 10 && cc < 9)) continue;
+        for (let r = -2; r <= 2; r++) {
+          for (let c = -2; c <= 2; c++) {
+            const dark = Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0);
+            setFixed(cr + r, cc + c, dark ? 1 : 0);
+          }
+        }
+      }
+    }
+
+    setFixed(size - 8, 8, 1);
+
+    for (let i = 0; i < 9; i++) {
+      if (i !== 6) {
+        fixed[8][i] = 1;
+        fixed[i][8] = 1;
+      }
+    }
+    for (let i = 0; i < 8; i++) {
+      fixed[8][size - 1 - i] = 1;
+      fixed[size - 1 - i][8] = 1;
+    }
+
+    if (version >= 7) {
+      const verBits = bchEncode(version, BCH_VERSION, 12);
+      for (let i = 0; i < 18; i++) {
+        const bit = (verBits >> i) & 1;
+        const r = Math.floor(i / 3);
+        const c = size - 11 + (i % 3);
+        fixed[r][c] = 1;
+        grid[r][c] = bit;
+        fixed[c][r] = 1;
+        grid[c][r] = bit;
+      }
+    }
+
+    let bitIdx = 0;
+    const totalBits = finalBytes.length * 8;
+    let dir = -1;
+    for (let col = size - 1; col > 0; col -= 2) {
+      if (col === 6) col = 5;
+      for (let count = 0; count < size; count++) {
+        const row = dir === -1 ? size - 1 - count : count;
+        for (let cOffset = 0; cOffset < 2; cOffset++) {
+          const c = col - cOffset;
+          if (!fixed[row][c]) {
+            const val = bitIdx < totalBits ? ((finalBytes[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1) : 0;
+            bitIdx++;
+            grid[row][c] = val;
+          }
+        }
+      }
+      dir = -dir;
+    }
+
+    const maskFn = (r, c) => (r + c) % 2 === 0;
+    const masked = Array.from({ length: size }, (_, r) => {
+      const rowArr = new Uint8Array(size);
+      for (let c = 0; c < size; c++) {
+        rowArr[c] = fixed[r][c] ? grid[r][c] : (grid[r][c] ^ (maskFn(r, c) ? 1 : 0));
+      }
+      return rowArr;
+    });
+
+    const formatInfo = bchEncode((0b01 << 3) | 0, BCH_FORMAT, 10) ^ 0x5412;
+    const fmtBits = [];
+    for (let i = 14; i >= 0; i--) fmtBits.push((formatInfo >> i) & 1);
+
+    const hCoords = [
+      [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
+      [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]
+    ];
+    for (let i = 0; i < 15; i++) {
+      const [r, c] = hCoords[i];
+      masked[r][c] = fmtBits[i];
+    }
+
+    const vCoords = [
+      [size - 1, 8], [size - 2, 8], [size - 3, 8], [size - 4, 8], [size - 5, 8], [size - 6, 8], [size - 7, 8],
+      [8, size - 8], [8, size - 7], [8, size - 6], [8, size - 5], [8, size - 4], [8, size - 3], [8, size - 2], [8, size - 1]
+    ];
+    for (let i = 0; i < 15; i++) {
+      const [r, c] = vCoords[i];
+      masked[r][c] = fmtBits[i];
+    }
+
+    return masked;
+  }
+
+  function drawToCanvas(canvas, placeholder, text, sizePx) {
+    if (!canvas) return;
+    if (!text) {
+      canvas.style.display = 'none';
+      if (placeholder) placeholder.style.display = '';
+      return;
+    }
+
+    const matrix = montarMatriz(text);
+    const ctx = canvas.getContext('2d');
+    canvas.width = sizePx;
+    canvas.height = sizePx;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, sizePx, sizePx);
+
+    if (!matrix) {
+      ctx.fillStyle = '#3b2630';
+      ctx.font = '12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Link longo para QR.', sizePx / 2, sizePx / 2 - 6);
+      ctx.fillText('Use Copiar link direto.', sizePx / 2, sizePx / 2 + 12);
+      canvas.style.display = 'block';
+      if (placeholder) placeholder.style.display = 'none';
+      return;
+    }
+
+    const quiet = 4;
+    const totalModules = matrix.length + quiet * 2;
+    const scale = Math.max(1, Math.floor(sizePx / totalModules));
+    const drawnSize = totalModules * scale;
+    const offset = Math.floor((sizePx - drawnSize) / 2);
+
+    ctx.fillStyle = '#111111';
+    for (let r = 0; r < matrix.length; r++) {
+      for (let c = 0; c < matrix.length; c++) {
+        if (matrix[r][c]) {
+          ctx.fillRect(offset + (c + quiet) * scale, offset + (r + quiet) * scale, scale, scale);
+        }
+      }
+    }
+
+    canvas.style.display = 'block';
+    if (placeholder) placeholder.style.display = 'none';
+  }
+
+  return { drawToCanvas };
+})();
+
 function atualizarLinkDiretoUi(apiUrl) {
   const previewEl = document.getElementById('linkDiretoPreview');
   const btnCopiar = document.getElementById('btnCopiarLinkDireto');
+  const canvasConexao = document.getElementById('qrConexaoCanvas');
+  const placeholderConexao = document.getElementById('qrConexaoPlaceholder');
+  const canvasUsuario = document.getElementById('qrUsuarioCanvas');
+  const placeholderUsuario = document.getElementById('qrUsuarioPlaceholder');
   const linkDireto = gerarLinkDiretoApi(apiUrl);
 
   if (!linkDireto) {
     if (previewEl) {
-      previewEl.textContent = 'Link direto para outros aparelhos: ainda não gerado';
+      previewEl.textContent = 'QR Code para outros aparelhos: conecte o estúdio para gerar';
     }
     if (btnCopiar) btnCopiar.disabled = true;
+    _QR_LOCAL.drawToCanvas(canvasConexao, placeholderConexao, '', 160);
+    _QR_LOCAL.drawToCanvas(canvasUsuario, placeholderUsuario, '', 144);
   } else {
     if (previewEl) {
-      previewEl.textContent = `Link direto pronto: ${linkDireto}`;
+      previewEl.textContent = 'QR Code pronto para escanear no celular:';
     }
     if (btnCopiar) btnCopiar.disabled = false;
+    _QR_LOCAL.drawToCanvas(canvasConexao, placeholderConexao, linkDireto, 160);
+    _QR_LOCAL.drawToCanvas(canvasUsuario, placeholderUsuario, linkDireto, 144);
   }
 
   atualizarResumoConexaoUsuario();
@@ -585,7 +902,6 @@ async function copiarLinkDiretoApi() {
 function obterApiUrl() {
   return String(localStorage.getItem(STORAGE_KEY_API_URL) || '').trim();
 }
-
 function definirVisibilidadePainelConexao(mostrar) {
   const painel = document.getElementById('painelConexao');
   if (!painel) return;
