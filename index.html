@@ -12,6 +12,38 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .qr-share-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      padding: 0.85rem;
+      border-radius: 12px;
+      border: 1px dashed var(--line, rgba(0, 0, 0, 0.18));
+      background: var(--bg-soft, rgba(255, 255, 255, 0.65));
+      min-height: 170px;
+      text-align: center;
+    }
+
+    .qr-share-box canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 6px;
+      box-shadow: 0 2px 8px var(--shadow-tint, rgba(0, 0, 0, 0.08));
+    }
+
+    .qr-share-box.compact {
+      min-height: 140px;
+      padding: 0.65rem;
+      margin-top: 0.35rem;
+    }
+  </style>
 </head>
 <body>
   <div class="wrap">
@@ -166,10 +198,17 @@
       </div>
 
       <div class="connection-share-row">
-        <span class="hint" id="linkDiretoPreview">Link direto para outros aparelhos: ainda não gerado</span>
+        <span class="hint" id="linkDiretoPreview">QR Code para outros aparelhos: conecte o estúdio para gerar</span>
         <button type="button" id="btnCopiarLinkDireto" class="btn-secondary" onclick="copiarLinkDiretoApi()" disabled>
           Copiar link direto
         </button>
+      </div>
+
+      <div id="qrConexaoBox" class="qr-share-box" aria-label="QR Code de acesso para outros aparelhos">
+        <canvas id="qrConexaoCanvas" width="160" height="160" style="display: none;"></canvas>
+        <span id="qrConexaoPlaceholder" class="hint">
+          O QR Code para abrir em outros aparelhos aparecerá aqui assim que o estúdio for conectado.
+        </span>
       </div>
 
       <div id="feedbackConexao" class="feedback-box"></div>
@@ -480,7 +519,7 @@
             <button type="button" class="btn-secondary" onclick="alternarPainelConexao(true)">Alterar link</button>
           </div>
           <p class="form-desc">
-            Veja o estado da conexão do seu estúdio ou gere um link direto para abrir em outro aparelho.
+            Veja o estado da conexão do seu estúdio ou escaneie o QR Code para abrir em outro aparelho.
           </p>
 
           <div class="profile-summary-box">
@@ -492,9 +531,15 @@
               <span>Conexão:</span>
               <strong id="usuarioStatusConexaoTexto">Desconectado</strong>
             </div>
-            <div class="profile-row">
-              <span>Link direto:</span>
-              <span class="hint" id="usuarioLinkDiretoTexto" style="word-break: break-all;">Não disponível</span>
+            <div class="profile-row" style="flex-direction: column; align-items: stretch; gap: 0.35rem;">
+              <span>QR Code de acesso:</span>
+              <span id="usuarioLinkDiretoTexto" style="display: none;">Não disponível</span>
+              <div id="qrUsuarioBox" class="qr-share-box compact">
+                <canvas id="qrUsuarioCanvas" width="144" height="144" style="display: none;"></canvas>
+                <span id="qrUsuarioPlaceholder" class="hint">
+                  Conecte o estúdio para gerar o QR Code.
+                </span>
+              </div>
             </div>
           </div>
 
