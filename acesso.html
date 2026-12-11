@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="rose" data-arquetipo="blogueira">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Área do Comprador — Meu Closet | PDS Soluções Digitais</title>
+  <link rel="icon" type="image/png" href="img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@600;700&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+      body,
+  .wrap,
+  .page-header,
+  .brand-title,
+  .brand-tag,
+  .subtitle,
+  .card,
+  h1, h2, h3, h4,
+  .btn-primary,
+  .btn-secondary,
+  .input-control {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  }
+
+.brand-title {
+  font-style: normal !important;
+  letter-spacing: -0.02em;
+}
+    .hub-gate-card {
+      max-width: 560px;
+      margin: 1.5rem auto;
+    }
+
+    .hub-gate-form {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .hub-gate-form .input-control {
+      flex: 1 1 220px;
+    }
+
+    .hub-section {
+      margin-top: 1.25rem;
+    }
+
+    .hub-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .hub-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .hub-action-card {
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 14px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .hub-action-card.featured {
+      border-width: 2px;
+    }
+
+    .hub-step-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+      opacity: 0.85;
+    }
+
+    .hub-btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .demo-thumb-box {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 10px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .demo-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .demo-placeholder-fallback {
+      padding: 0.75rem;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .art-prompt-item {
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 12px;
+      padding: 0.9rem;
+      background: rgba(255, 255, 255, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .art-prompt-text {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .photo-rule-item {
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 12px;
+      padding: 0.9rem;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .photo-rule-item h3 {
+      margin: 0 0 0.35rem 0;
+      font-size: 1rem;
+    }
+
+    .photo-rule-item p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .qr-panel {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      align-items: center;
+      margin-top: 1rem;
+    }
+
+    .qr-output-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 1rem;
+      border-radius: 14px;
+      border: 1px dashed rgba(0, 0, 0, 0.18);
+      background: rgba(255, 255, 255, 0.65);
+      min-height: 220px;
+    }
+
+    .qr-output-box canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 8px;
+    }
+
+    .hub-topbar-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="page-header">
+      <div class="header-top-bar" style="justify-content: flex-start; width: 100%;">
+        
+      </div>
+
+      <div class="header-brand-block" style="text-align: left; align-items: flex-start; margin-left: 0; margin-right: 0; max-width: none; width: 100%;">
+        
+        <div style="display: flex; align-items: center; justify-content: flex-start; gap: 0.75rem; width: 100%; margin-left: 0;">
+          <img
+            src="img/favicon.png"
+            alt="Logo Meu Closet"
+            class="brand-logo-img"
+            style="width: 44px; height: 44px; object-fit: contain; flex-shrink: 0;"
+          />
+          <h1 class="brand-title" style="margin: 0; text-align: left;">Meu Closet | Página de Acesso</h1>
+        </div>
+        <p class="subtitle" style="text-align: left; margin: 0.35rem 0 0 0; max-width: none; width: 100%;">
+          Seu espaço central de ativação, testes rápidos, guia de fotos e acesso mobile ao seu estúdio.
+        </p>
+      </div>
+    </header>
+    <!-- TELA DE DESBLOQUEIO POR CHAVE ÚNICA -->
+    <section id="hubGateSection" class="card hub-gate-card" aria-label="Desbloqueio de acesso">
+      <span class="hub-step-badge">Acesso Licenciado</span>
+      <h2 style="margin: 0;">Digite sua chave para abrir o Hub</h2>
+      <p class="form-desc" style="margin-bottom: 0;">
+        Informe a chave de acesso enviada junto com o seu <strong>Passaporte de Acesso</strong> da PDS Soluções Digitais.
+      </p>
+
+      <form id="formDesbloqueioHub" class="hub-gate-form" onsubmit="desbloquearHub(event)">
+        <input
+          type="text"
+          id="chaveAcessoInput"
+          class="input-control"
+          placeholder="Ex.: digite sua chave de acesso"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="btnDesbloquearHub" class="btn-primary">
+          Desbloquear acesso
+        </button>
+      </form>
+
+      <div id="feedbackGateHub" class="feedback-box"></div>
+    </section>
+
+    <!-- CONTEÚDO DESBLOQUEADO DO HUB -->
+    <main id="hubContentSection" style="display: none;" aria-label="Conteúdo exclusivo do comprador">
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <span class="hub-step-badge">Boas-vindas • PDS Soluções Digitais</span>
+            <h2 style="margin: 0;">Seu Estúdio Pessoal de Moda e Looks está pronto para ativar</h2>
+            <p class="form-desc" style="margin-bottom: 0;">
+              <strong>Dica importante:</strong> faça a configuração inicial no <strong>computador</strong> seguindo o tutorial e, ao terminar, use o Cartão de Acesso com QR Code para abrir no celular sem digitar nada.
+            </p>
+          </div>
+          <div class="hub-topbar-actions">
+            <button type="button" class="btn-secondary" onclick="bloquearHubNovamente()">
+              Bloquear tela
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOCO 1: BOAS-VINDAS & CENTRAL DE ACESSO -->
+      <section id="blocoCentralAcesso" class="card hub-section" aria-label="Central de acesso">
+        <h2 style="margin: 0;">1. Boas-Vindas &amp; Central de Acesso</h2>
+        <p class="form-desc" style="margin-bottom: 0;">
+          Siga a ordem abaixo na primeira ativação. Tudo fica conectado à sua própria planilha e à sua chave do Google AI Studio.
+        </p>
+
+        <div class="hub-grid-3">
+          <div class="hub-action-card featured">
+            <div>
+              <span class="hub-step-badge">Passo 1 • Primeira Vez</span>
+              <h3 style="margin: 0 0 0.4rem 0;">Tutorial de Configuração</h3>
+              <p class="hint" style="margin: 0;">
+                Passo a passo completo para configurar sua cópia da planilha, o Apps Script e sua chave de IA. <strong>IMPORTANTE:</strong> Recomendamos fortemente que essa primeira configuração seja feita em um PC ou laptop.
+              </p>
+            </div>
+            <a href="tutorial.html" class="btn-primary hub-btn-link">
+              Abrir tutorial
+            </a>
+          </div>
+
+          <div class="hub-action-card">
+            <div>
+              <span class="hub-step-badge">Passo 2 • Sua Base</span>
+              <h3 style="margin: 0 0 0.4rem 0;">Cópia da Planilha</h3>
+              <p class="hint" style="margin: 0;">
+                Duplique a planilha base no seu Google Drive para guardar suas peças, modelos e registros.
+              </p>
+            </div>
+            <a
+              id="linkCopiaPlanilha"
+              href="https://docs.google.com/spreadsheets/d/101_yFNNprVlhdyglQBFuxPI3fwAOAytUVbPv5rH2uGA/copy"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary hub-btn-link"
+              onclick="verificarMarcadorPlanilha(event)"
+            >
+              Fazer cópia da planilha
+            </a>
+          </div>
+
+          <div class="hub-action-card">
+            <div>
+              <span class="hub-step-badge">Passo 3 • Seu Estúdio</span>
+              <h3 style="margin: 0 0 0.4rem 0;">Estúdio Meu Closet</h3>
+              <p class="hint" style="margin: 0;">
+                Acesse a aplicação para consultar peças, cadastrar itens, montar looks e gerar prompts.
+              </p>
+            </div>
+            <a href="index.html" class="btn-secondary hub-btn-link">
+              Abrir Meu Closet
+            </a>
+          </div>
+        </div>
+        <div id="feedbackPlanilhaHub" class="feedback-box"></div>
+      </section>      
+      
+
+      <!-- BLOCO 2: GUIA RÁPIDO DE FOTO (4 REGRAS VISUAIS) -->
+      <section id="blocoRegrasFoto" class="card hub-section" aria-label="Guia rápido de foto">
+        <h2 style="margin: 0;">2. Guia Rápido de Foto (4 Regras Visuais)</h2>
+        <p class="form-desc" style="margin-bottom: 0;">
+          Boas fotos de entrada deixam o catálogo mais bonito e ajudam a gerar prompts muito mais fiéis às suas peças e ao seu corpo.
+        </p>
+
+        <div class="hub-grid-2">
+          <div class="photo-rule-item">
+            <h3>1. Luz frontal e uniforme</h3>
+            <p>
+              Fotografe de frente para a fonte de luz (janela ou iluminação clara) evitando sombras duras que escondam detalhes ou cores.
+            </p>
+          </div>
+
+          <div class="photo-rule-item">
+            <h3>2. Fundo limpo e com contraste</h3>
+            <p>
+              Use parede lisa, porta ou fundo organizado que contraste com a cor da peça (ex.: roupa escura em fundo claro e vice-versa).
+            </p>
+          </div>
+
+          <div class="photo-rule-item">
+            <h3>3. Enquadramento completo</h3>
+            <p>
+              Mostre a peça inteira sem cortar mangas ou barra — e, no cadastro de modelo, mantenha o corpo inteiro da cabeça aos pés.
+            </p>
+          </div>
+
+          <div class="photo-rule-item">
+            <h3>4. Ângulo reto, sem distorção</h3>
+            <p>
+              Segure o celular na altura central da peça ou do corpo, na vertical, evitando inclinar muito para cima ou para baixo.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BLOCO 3: CARTÃO DE ACESSO MOBILE (QR CODE) -->
+      <section id="blocoCartaoMobile" class="card hub-section" aria-label="Cartão de acesso mobile com QR Code">
+        <h2 style="margin: 0;">3. Cartão de Acesso Mobile (QR Code)</h2>
+        <p class="form-desc" style="margin-bottom: 0;">
+          Depois de configurar no computador, cole aqui a URL do seu estúdio (<code>/exec</code>) para gerar um <strong>QR Code</strong> e abrir direto na câmera do celular sem precisar digitar o endereço.
+        </p>
+
+        <div class="qr-panel">
+          <div>
+            <div class="field">
+              <label for="urlExecMobileInput">URL do seu estúdio (/exec)</label>
+              <input
+                type="url"
+                id="urlExecMobileInput"
+                class="input-control"
+                placeholder="https://script.google.com/macros/s/.../exec"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="hub-topbar-actions">
+              <button type="button" id="btnGerarQrMobile" class="btn-primary" onclick="gerarQrCodeMobile()">
+                Gerar QR Code
+              </button>
+              <button type="button" id="btnCopiarUrlMobile" class="btn-secondary" onclick="copiarUrlMobile()" disabled>
+                Copiar link
+              </button>
+              <button type="button" class="btn-secondary" onclick="limparUrlMobile()">
+                Limpar
+              </button>
+            </div>
+
+            <div id="feedbackQrMobile" class="feedback-box"></div>
+          </div>
+
+          <div class="qr-output-box" id="qrOutputContainer">
+            <canvas id="qrCanvasMobile" width="200" height="200" style="display: none;"></canvas>
+            <span id="qrPlaceholderTexto" class="hint">
+              Cole o link do seu estúdio ao lado para gerar o QR Code.
+            </span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        A aplicação <span class="footer-brand">Meu Closet</span> foi desenvolvida pela <strong>PDS Soluções Digitais</strong> | Todos os Direitos Reservados.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const CHAVE_CORRETA = "PDSCLOSETVIP";
+      const STORAGE_CHAVE = "meucloset_hub_unlocked_v1";
+      const STORAGE_URL_EXEC = "meucloset_hub_exec_url_v1";
+
+      const gateSection = document.getElementById("hubGateSection");
+      const contentSection = document.getElementById("hubContentSection");
+      const chaveInput = document.getElementById("chaveAcessoInput");
+      const feedbackGate = document.getElementById("feedbackGateHub");
+      const urlExecInput = document.getElementById("urlExecMobileInput");
+      const btnCopiarUrlMobile = document.getElementById("btnCopiarUrlMobile");
+
+      function mostrarFeedback(el, mensagem, tipo) {
+        if (!el) return;
+        el.textContent = mensagem;
+        el.className = "feedback-box show " + (tipo || "");
+      }
+
+      function aplicarEstadoDesbloqueado(desbloqueado) {
+        if (desbloqueado) {
+          gateSection.style.display = "none";
+          contentSection.style.display = "block";
+          restaurarUrlExecSalva();
+        } else {
+          gateSection.style.display = "block";
+          contentSection.style.display = "none";
+        }
+      }
+
+      window.desbloquearHub = function (event) {
+        if (event) event.preventDefault();
+        const digitada = (chaveInput.value || "").trim().toUpperCase();
+        if (!digitada) {
+          mostrarFeedback(feedbackGate, "Digite a sua chave de acesso para continuar.", "error");
+          return;
+        }
+        if (digitada === CHAVE_CORRETA) {
+          try {
+            localStorage.setItem(STORAGE_CHAVE, "1");
+          } catch (e) {}
+          mostrarFeedback(feedbackGate, "", "");
+          feedbackGate.className = "feedback-box";
+          aplicarEstadoDesbloqueado(true);
+        } else {
+          mostrarFeedback(
+            feedbackGate,
+            "Chave não reconhecida. Confira o código informado no seu Passaporte de Acesso.",
+            "error"
+          );
+        }
+      };
+
+      window.bloquearHubNovamente = function () {
+        try {
+          localStorage.removeItem(STORAGE_CHAVE);
+        } catch (e) {}
+        chaveInput.value = "";
+        aplicarEstadoDesbloqueado(false);
+      };
+
+      window.verificarMarcadorPlanilha = function (event) {
+        const linkEl = document.getElementById("linkCopiaPlanilha");
+        const feedbackPlanilha = document.getElementById("feedbackPlanilhaHub");
+        const hrefAtual = (linkEl.getAttribute("href") || "").trim();
+        if (!hrefAtual || hrefAtual.includes("COLAR_LINK_DA_PLANILHA_AQUI")) {
+          event.preventDefault();
+          mostrarFeedback(
+            feedbackPlanilha,
+            "O link da cópia da planilha ainda está com o marcador (COLAR_LINK_DA_PLANILHA_AQUI). Substitua pelo link real antes de publicar.",
+            "error"
+          );
+        }
+      };
+
+      window.mostrarFallbackDemo = function (imgEl, caminhoArquivo, tituloCurto) {
+        const box = imgEl.parentElement;
+        if (!box) return;
+        imgEl.style.display = "none";
+        if (!box.querySelector(".demo-placeholder-fallback")) {
+          const fallback = document.createElement("div");
+          fallback.className = "demo-placeholder-fallback hint";
+          fallback.innerHTML =
+            "<strong>" +
+            tituloCurto +
+            "</strong><br/>Coloque o arquivo em <code>" +
+            caminhoArquivo +
+            "</code> para exibir a prévia aqui.";
+          box.appendChild(fallback);
+        }
+      };
+
+      window.copiarDirecaoArte = function (elementId, btnEl) {
+        const textoEl = document.getElementById(elementId);
+        if (!textoEl) return;
+        const texto = textoEl.textContent.trim();
+        navigator.clipboard
+          .writeText(texto)
+          .then(function () {
+            const labelOriginal = btnEl.textContent;
+            btnEl.textContent = "Copiado!";
+            setTimeout(function () {
+              btnEl.textContent = labelOriginal;
+            }, 1800);
+          })
+          .catch(function () {
+            const areaTemp = document.createElement("textarea");
+            areaTemp.value = texto;
+            document.body.appendChild(areaTemp);
+            areaTemp.select();
+            document.execCommand("copy");
+            document.body.removeChild(areaTemp);
+            const labelOriginal = btnEl.textContent;
+            btnEl.textContent = "Copiado!";
+            setTimeout(function () {
+              btnEl.textContent = labelOriginal;
+            }, 1800);
+          });
+      };
+
+      /* Gerador de QR Code leve em Canvas puro (versão 4 / 33x33 módulos para URLs até ~50-75 chars, com fallback para URLs maiores via API pública de imagem) */
+      function desenharQrNoCanvas(texto) {
+        const canvas = document.getElementById("qrCanvasMobile");
+        const placeholder = document.getElementById("qrPlaceholderTexto");
+        if (!canvas) return;
+
+        // Usa serviço externo leve de imagem QR quando a URL do Apps Script é longa, com fallback em canvas
+        const imgQr = new Image();
+        imgQr.crossOrigin = "anonymous";
+        const qrUrl =
+          "https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=" +
+          encodeURIComponent(texto);
+
+        imgQr.onload = function () {
+          const ctx = canvas.getContext("2d");
+          canvas.width = 220;
+          canvas.height = 220;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(imgQr, 0, 0, 220, 220);
+          canvas.style.display = "block";
+          if (placeholder) placeholder.style.display = "none";
+        };
+
+        imgQr.onerror = function () {
+          const ctx = canvas.getContext("2d");
+          canvas.width = 220;
+          canvas.height = 220;
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, 220, 220);
+          ctx.fillStyle = "#222222";
+          ctx.font = "12px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("Sem conexão com gerador externo.", 110, 95);
+          ctx.fillText("Use o botão 'Copiar link' ao lado.", 110, 118);
+          canvas.style.display = "block";
+          if (placeholder) placeholder.style.display = "none";
+        };
+
+        imgQr.src = qrUrl;
+      }
+
+      window.gerarQrCodeMobile = function () {
+        const feedbackQr = document.getElementById("feedbackQrMobile");
+        const valor = (urlExecInput.value || "").trim();
+
+        if (!valor) {
+          mostrarFeedback(feedbackQr, "Cole a URL do seu estúdio antes de gerar o QR Code.", "error");
+          return;
+        }
+
+        try {
+          const parsed = new URL(valor);
+          if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+            mostrarFeedback(feedbackQr, "Informe uma URL válida começando com https://.", "error");
+            return;
+          }
+        } catch (e) {
+          mostrarFeedback(feedbackQr, "O endereço informado não parece uma URL válida.", "error");
+          return;
+        }
+
+        try {
+          localStorage.setItem(STORAGE_URL_EXEC, valor);
+        } catch (e) {}
+
+        btnCopiarUrlMobile.disabled = false;
+        desenharQrNoCanvas(valor);
+        mostrarFeedback(
+          feedbackQr,
+          "QR Code gerado! Aponte a câmera do seu celular para abrir o Meu Closet.",
+          "success"
+        );
+      };
+
+      window.copiarUrlMobile = function () {
+        const feedbackQr = document.getElementById("feedbackQrMobile");
+        const valor = (urlExecInput.value || "").trim();
+        if (!valor) return;
+        navigator.clipboard
+          .writeText(valor)
+          .then(function () {
+            mostrarFeedback(feedbackQr, "Link copiado para a área de transferência.", "success");
+          })
+          .catch(function () {
+            mostrarFeedback(feedbackQr, "Não foi possível copiar automaticamente. Selecione e copie o campo.", "error");
+          });
+      };
+
+      window.limparUrlMobile = function () {
+        const canvas = document.getElementById("qrCanvasMobile");
+        const placeholder = document.getElementById("qrPlaceholderTexto");
+        const feedbackQr = document.getElementById("feedbackQrMobile");
+        urlExecInput.value = "";
+        btnCopiarUrlMobile.disabled = true;
+        try {
+          localStorage.removeItem(STORAGE_URL_EXEC);
+        } catch (e) {}
+        if (canvas) canvas.style.display = "none";
+        if (placeholder) placeholder.style.display = "inline";
+        if (feedbackQr) {
+          feedbackQr.textContent = "";
+          feedbackQr.className = "feedback-box";
+        }
+      };
+
+      function restaurarUrlExecSalva() {
+        try {
+          const salva = localStorage.getItem(STORAGE_URL_EXEC);
+          if (salva) {
+            urlExecInput.value = salva;
+            btnCopiarUrlMobile.disabled = false;
+            desenharQrNoCanvas(salva);
+          }
+        } catch (e) {}
+      }
+
+      // Inicialização: verifica parâmetro ?chave= na URL ou estado salvo no localStorage
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const chaveUrl = (params.get("chave") || "").trim().toUpperCase();
+        if (chaveUrl === CHAVE_CORRETA) {
+          localStorage.setItem(STORAGE_CHAVE, "1");
+          aplicarEstadoDesbloqueado(true);
+          return;
+        }
+        if (localStorage.getItem(STORAGE_CHAVE) === "1") {
+          aplicarEstadoDesbloqueado(true);
+          return;
+        }
+      } catch (e) {}
+
+      aplicarEstadoDesbloqueado(false);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="rose" data-arquetipo="blogueira">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meu Closet — Estúdio Pessoal de Moda e Looks</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@600;700&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="page-header">
+      <div class="header-top-bar">
+        <div class="header-top-controls">
+          <button
+            type="button"
+            class="user-pill-btn"
+            onclick="trocarAba('usuario')"
+            title="Abrir seu perfil e ajustes"
+          >
+            <span class="header-avatar-wrap">
+              <img
+                id="headerAvatarImg"
+                class="header-avatar-img"
+                alt="Foto de perfil"
+                style="display: none;"
+              />
+              <span id="headerAvatarFallback" class="header-avatar-fallback">✨</span>
+            </span>
+            <span class="header-user-meta">
+              <strong id="headerNomeUsuario" class="header-user-name">Meu Perfil</strong>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            id="btnEngrenagemUsuario"
+            class="gear-btn"
+            onclick="trocarAba('usuario')"
+            aria-label="Configurações do perfil e estúdio"
+            title="Perfil, foto e conexão"
+          >
+            ⚙
+          </button>
+        </div>
+      </div>
+
+      <div class="header-brand-block">
+        <span class="brand-tag" id="brandTagText">Seu Estúdio de Estilo</span>
+        <h1 class="brand-title" id="brandTitleText">Meu Closet</h1>
+        <p class="subtitle" id="subtituloUsuario">
+          Seu guarda-roupas digital com combinações sob medida e inspiração diária em um só lugar.
+        </p>
+      </div>
+
+      <div class="header-controls-center">
+        <details class="theme-switcher" id="seletorTemaExpansivel" aria-label="Temas visuais do estúdio">
+          <summary class="theme-summary">
+            <span class="theme-label">Temas</span>
+            <span class="theme-summary-hint">Escolher estilo</span>
+          </summary>
+          <div class="theme-chips-list" role="group" aria-label="Opções de tema">
+            <button
+              type="button"
+              class="theme-chip active"
+              data-arquetipo-choice="blogueira"
+              onclick="selecionarArquétipo('blogueira')"
+              title="Blogueira — Romântico e editorial"
+            >
+              <span class="theme-swatch swatch-rose"></span>
+              <span>Blogueira</span>
+            </button>
+            <button
+              type="button"
+              class="theme-chip"
+              data-arquetipo-choice="esporte"
+              onclick="selecionarArquétipo('esporte')"
+              title="Esporte — Dinâmico e ativo"
+            >
+              <span class="theme-swatch swatch-oliva"></span>
+              <span>Esporte</span>
+            </button>
+            <button
+              type="button"
+              class="theme-chip"
+              data-arquetipo-choice="rock"
+              onclick="selecionarArquétipo('rock')"
+              title="Rock — Autêntico e marcante"
+            >
+              <span class="theme-swatch swatch-noite"></span>
+              <span>Rock</span>
+            </button>
+            <button
+              type="button"
+              class="theme-chip"
+              data-arquetipo-choice="classica"
+              onclick="selecionarArquétipo('classica')"
+              title="Clássica — Elegante e atemporal"
+            >
+              <span class="theme-swatch swatch-terracota"></span>
+              <span>Clássica</span>
+            </button>
+            <button
+              type="button"
+              class="theme-chip"
+              data-arquetipo-choice="minimalista"
+              onclick="selecionarArquétipo('minimalista')"
+              title="Minimalista — Leve e essencial"
+            >
+              <span class="theme-swatch swatch-lavanda"></span>
+              <span>Minimalista</span>
+            </button>
+          </div>
+        </details>
+
+        <nav class="nav-tabs" aria-label="Navegação principal">
+          <button type="button" id="tabConsulta" class="nav-btn active" onclick="trocarAba('consulta')">Consultar</button>
+          <button type="button" id="tabCadastro" class="nav-btn" onclick="trocarAba('cadastro')">Cadastrar</button>
+          <button type="button" id="tabLook" class="nav-btn" onclick="trocarAba('look')">Montar Look</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- MENSAGEM MOTIVACIONAL DO DIA -->
+    <section class="daily-quote-banner" id="blocoMensagemDia" aria-live="polite">
+      <div class="daily-quote-content">
+        <span class="daily-quote-kicker">Inspiração do dia</span>
+        <p class="daily-quote-text" id="mensagemDiaTexto">
+          Carregando a mensagem inspiradora do seu dia...
+        </p>
+      </div>
+    </section>
+
+    <!-- PAINEL DE CONEXÃO DO ESTÚDIO -->
+    <section id="painelConexao" class="card connection-card" aria-label="Ativação do estúdio">
+      <div class="row-between">
+        <div>
+          <h2 style="margin: 0;">Conectar Meu Estúdio</h2>
+          <p class="form-desc" style="margin-bottom: 0;">
+            Cole o link do seu estúdio após concluir as etapas iniciais da sua cópia. Ao autorizar no Google, se aparecer o aviso de app não verificado, clique em <strong>Avançado</strong> e depois em <strong>Acessar Meu Closet (não seguro)</strong> — é o seu próprio estúdio.
+          </p>
+        </div>
+        <span id="badgeStatusConexao" class="connection-badge disconnected">Desconectado</span>
+      </div>
+
+      <div class="connection-form-row">
+        <input
+          type="url"
+          id="apiUrlInput"
+          class="input-control"
+          placeholder="Cole aqui o link do seu estúdio..."
+          autocomplete="off"
+        />
+        <button type="button" id="btnSalvarConexao" class="btn-primary" onclick="salvarConexaoApi()">
+          Conectar estúdio
+        </button>
+        <button type="button" id="btnLimparConexao" class="btn-secondary" onclick="limparConexaoApi()">
+          Limpar
+        </button>
+      </div>
+
+      <div class="connection-share-row">
+        <span class="hint" id="linkDiretoPreview">Link direto para outros aparelhos: ainda não gerado</span>
+        <button type="button" id="btnCopiarLinkDireto" class="btn-secondary" onclick="copiarLinkDiretoApi()" disabled>
+          Copiar link direto
+        </button>
+      </div>
+
+      <div id="feedbackConexao" class="feedback-box"></div>
+    </section>
+
+    <!-- ABA 1: CONSULTA (não exibe categoria "modelo") -->
+    <section id="sectionConsulta" class="view-section active">
+      <div class="card filter-bar">
+        <input
+          type="text"
+          id="buscaTexto"
+          class="input-control"
+          placeholder="Buscar por peça, cor, estilo, clima, ocasião ou nota..."
+          oninput="aplicarFiltrosConsulta()"
+        />
+
+        <select id="filtroCategoria" class="input-control" onchange="aoMudarFiltroCategoriaConsulta()">
+          <option value="todas">Todas as categorias</option>
+        </select>
+
+        <select id="filtroSubcategoria" class="input-control" onchange="aplicarFiltrosConsulta()" disabled>
+          <option value="todas">Todas as subcategorias</option>
+        </select>
+
+        <select id="filtroDisponivel" class="input-control" onchange="aplicarFiltrosConsulta()">
+          <option value="todos">Disponível: Todos</option>
+          <option value="1">Disponível: Ativado</option>
+          <option value="0">Disponível: Desativado</option>
+        </select>
+      </div>
+
+      <div id="statusConsulta" class="status-box">Carregando suas peças...</div>
+      <div id="listaConsulta" class="catalog-grid"></div>
+    </section>
+
+    <!-- ABA 2: CADASTRO ("Cadastrar Nova Peça" x "Cadastrar Modelo") -->
+    <section id="sectionCadastro" class="view-section">
+      <form id="formCadastro" class="card form-card" onsubmit="enviarCadastro(event)">
+        <h2>Novo Registro no Closet</h2>
+        <p class="form-desc">Adicione uma nova peça ao seu acervo ou cadastre um modelo de corpo inteiro.</p>
+
+        <div class="mode-switch" role="group" aria-label="Tipo de cadastro">
+          <button type="button" id="btnModoPeca" class="mode-btn active" onclick="definirModoCadastro('peca')">
+            Cadastrar Nova Peça
+          </button>
+          <button type="button" id="btnModoModelo" class="mode-btn" onclick="definirModoCadastro('modelo')">
+            Cadastrar Modelo
+          </button>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field" id="grupoCategoriaPeca">
+            <label for="categoriaInput">Categoria *</label>
+            <select id="categoriaInput" class="input-control" onchange="aoMudarCategoria()">
+              <option value="">Selecione...</option>
+            </select>
+          </div>
+
+          <div class="field" id="grupoSubcategoriaPeca">
+            <label for="subcategoriaInput">Subcategoria *</label>
+            <select id="subcategoriaInput" class="input-control">
+              <option value="">Selecione a categoria primeiro...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="dataInput">Data *</label>
+            <input type="date" id="dataInput" class="input-control" required />
+          </div>
+
+          <div class="field" id="grupoDisponivelPeca">
+            <label for="disponivelInput">Disponível *</label>
+            <select id="disponivelInput" class="input-control">
+              <option value="1">1 — Sim (Disponível)</option>
+              <option value="0">0 — Não (Indisponível)</option>
+            </select>
+          </div>
+        </div>
+
+        <details id="blocoOpcoesAvancadas" class="advanced-box">
+          <summary>Opções Avançadas (estilo, clima, ocasião e cor — opcionais)</summary>
+          <div class="advanced-grid">
+            <div class="field">
+              <label for="estiloInput">Estilo</label>
+              <select id="estiloInput" class="input-control">
+                <option value="">Não informar</option>
+                <option value="casual">Casual</option>
+                <option value="esporte">Esporte</option>
+                <option value="social">Social / Alfaiataria</option>
+                <option value="festa">Festa / Elegante</option>
+                <option value="streetwear">Streetwear</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="climaInput">Clima</label>
+              <select id="climaInput" class="input-control">
+                <option value="">Não informar</option>
+                <option value="calor">Calor</option>
+                <option value="meia_estacao">Meia Estação</option>
+                <option value="frio">Frio</option>
+                <option value="qualquer">Qualquer Clima</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="ocasiaoInput">Ocasião</label>
+              <select id="ocasiaoInput" class="input-control">
+                <option value="">Não informar</option>
+                <option value="dia_a_dia">Dia a Dia</option>
+                <option value="trabalho">Trabalho</option>
+                <option value="treino">Treino</option>
+                <option value="festa">Festa</option>
+                <option value="viagem">Viagem / Lazer</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="corInput">Cor</label>
+              <select id="corInput" class="input-control">
+                <option value="">Não informar</option>
+                <option value="preto">Preto</option>
+                <option value="branco">Branco</option>
+                <option value="cinza">Cinza</option>
+                <option value="bege">Bege / Off-white</option>
+                <option value="marrom">Marrom / Caramelo</option>
+                <option value="azul">Azul</option>
+                <option value="vermelho">Vermelho / Vinho</option>
+                <option value="verde">Verde</option>
+                <option value="rosa">Rosa</option>
+                <option value="estampado">Estampado / Colorido</option>
+              </select>
+            </div>
+          </div>
+        </details>
+
+        <div class="guide-box" id="fotoIdealGuia">
+          <div class="guide-header">
+            <strong id="fotoIdealTitulo">Recomendação de Foto Ideal</strong>
+            <span class="tag-pill" id="fotoIdealBadge">Peça</span>
+          </div>
+          <p id="fotoIdealTexto" class="hint"></p>
+        </div>
+
+        <div class="field">
+          <label for="fotoInput">Foto *</label>
+          <input
+            type="file"
+            id="fotoInput"
+            class="input-control"
+            accept="image/png,image/jpeg,image/webp"
+            required
+            onchange="selecionarFotoCadastro(event)"
+          />
+          <div id="previewCadastroBox" class="preview-box">
+            <img id="previewCadastroImg" alt="Prévia da foto selecionada" />
+            <span id="previewCadastroLabel" class="hint">Nenhuma imagem selecionada</span>
+          </div>
+        </div>
+
+        <div class="field" id="grupoObsPeca">
+          <label for="obsInput">Observações</label>
+          <input
+            type="text"
+            id="obsInput"
+            class="input-control"
+            maxlength="160"
+            placeholder="Ex.: tecido leve, caimento soltinho..."
+          />
+        </div>
+
+        <button type="submit" id="btnSalvarCadastro" class="btn-primary">Salvar no Closet</button>
+        <div id="feedbackCadastro" class="feedback-box"></div>
+      </form>
+    </section>
+
+    <!-- ABA 3: MONTAR LOOK -->
+    <section id="sectionLook" class="view-section">
+      <div class="look-layout">
+        <div class="card">
+          <div class="row-between">
+            <h2>1. Compor o Look</h2>
+            <button type="button" class="btn-secondary" onclick="limparSelecaoLook()">Limpar look</button>
+          </div>
+          <p class="form-desc">Escolha o modelo de corpo inteiro e abra apenas as categorias que quiser combinar.</p>
+
+          <details class="collapsible-panel" open>
+            <summary id="summaryModeloLook">Modelo de Corpo Inteiro</summary>
+            <div class="panel-body">
+              <div id="miniaturasModelo" class="thumbs-grid"></div>
+            </div>
+          </details>
+
+          <div id="categoriasLookContainer"></div>
+
+          <div class="field" style="margin-top: 0.9rem;">
+            <label for="direcaoArteInput">Direção de arte / estilo do prompt (opcional)</label>
+            <input
+              type="text"
+              id="direcaoArteInput"
+              class="input-control"
+              placeholder="Ex.: editorial fashion rosa pastel e dourado suave, luz natural"
+            />
+          </div>
+
+          <button type="button" id="btnGerarPrompt" class="btn-primary" onclick="gerarPromptLook()">
+            Gerar prompt do look
+          </button>
+          <div id="statusLook" class="status-msg"></div>
+          <div id="errorLook" class="error-box"></div>
+        </div>
+
+        <div class="card">
+          <div class="row-between">
+            <h2 style="margin: 0;">2. Resumo do Look &amp; Prompt</h2>
+            <button type="button" id="btnCopiarPrompt" class="btn-secondary" onclick="copiarPromptLook()">Copiar prompt</button>
+          </div>
+
+          <div id="resumoLookSelecionado" class="look-summary-box">
+            <span class="hint">Selecione um modelo e pelo menos uma peça para montar o look.</span>
+          </div>
+
+          <pre id="promptResultado" class="prompt-pre">O prompt estruturado do look aparecerá aqui.</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA DE PERFIL E AJUSTES (acessada pela engrenagem / avatar) -->
+    <section id="sectionUsuario" class="view-section">
+      <div class="look-layout">
+        <form id="formPerfilUsuario" class="card" onsubmit="salvarPerfilUsuarioForm(event)">
+          <h2>Seu Perfil no Estúdio</h2>
+          <p class="form-desc">
+            Personalize seu nome, idade, gênero e foto de perfil. Tudo fica salvo com você.
+          </p>
+
+          <div class="profile-photo-card">
+            <div class="profile-avatar-large">
+              <img
+                id="perfilFotoPreviewImg"
+                alt="Sua foto de perfil"
+                style="display: none;"
+              />
+              <span id="perfilFotoFallbackLarge" class="profile-avatar-fallback-large">✨</span>
+            </div>
+            <div class="profile-photo-controls">
+              <label for="perfilFotoInput" class="btn-secondary" style="display: inline-block; cursor: pointer; margin: 0;">
+                Escolher foto de perfil
+              </label>
+              <input
+                type="file"
+                id="perfilFotoInput"
+                accept="image/png,image/jpeg,image/webp"
+                style="display: none;"
+                onchange="selecionarFotoPerfil(event)"
+              />
+              <span id="perfilFotoNomeArquivo" class="hint">
+                Nenhuma nova foto selecionada
+              </span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="perfilNomeInput">Nome</label>
+            <input
+              type="text"
+              id="perfilNomeInput"
+              class="input-control"
+              maxlength="80"
+              placeholder="Como você quer ser chamada(o)?"
+            />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="perfilIdadeInput">Idade</label>
+              <input
+                type="number"
+                id="perfilIdadeInput"
+                class="input-control"
+                min="1"
+                max="120"
+                placeholder="Ex.: 28"
+              />
+            </div>
+
+            <div class="field">
+              <label for="perfilGeneroInput">Gênero</label>
+              <select id="perfilGeneroInput" class="input-control">
+                <option value="">Prefiro não informar</option>
+                <option value="feminino">Feminino</option>
+                <option value="masculino">Masculino</option>
+                <option value="nao_binario">Não binário</option>
+                <option value="prefiro_nao_informar">Prefiro não informar</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" id="btnSalvarPerfil" class="btn-primary">Salvar perfil</button>
+          <div id="feedbackPerfil" class="feedback-box"></div>
+        </form>
+
+        <div class="card">
+          <div class="row-between">
+            <h2 style="margin: 0;">Estúdio e Outros Dispositivos</h2>
+            <button type="button" class="btn-secondary" onclick="alternarPainelConexao(true)">Alterar link</button>
+          </div>
+          <p class="form-desc">
+            Veja o estado da conexão do seu estúdio ou gere um link direto para abrir em outro aparelho.
+          </p>
+
+          <div class="profile-summary-box">
+            <div class="profile-row">
+              <span>Tema ativo:</span>
+              <strong id="perfilArquetipoValor">Blogueira</strong>
+            </div>
+            <div class="profile-row">
+              <span>Conexão:</span>
+              <strong id="usuarioStatusConexaoTexto">Desconectado</strong>
+            </div>
+            <div class="profile-row">
+              <span>Link direto:</span>
+              <span class="hint" id="usuarioLinkDiretoTexto" style="word-break: break-all;">Não disponível</span>
+            </div>
+          </div>
+
+          <div class="usuario-actions-row">
+            <button type="button" class="btn-secondary" id="btnUsuarioCopiarLink" onclick="copiarLinkDiretoApi()" disabled>
+              Copiar link direto
+            </button>
+            <button type="button" class="btn-secondary" onclick="limparConexaoApi()">
+              Desconectar aparelho
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>A aplicação <span class="footer-brand">Meu Closet</span> foi desenvolvida pela <strong>PDS Soluções Digitais</strong> | Todos os Direitos Reservados.</p>
+    </footer>
+  </div>
+
+  <!-- MODAL DE EDIÇÃO DE PEÇA -->
+  <div id="modalEditarPeca" class="edit-modal-overlay" aria-hidden="true">
+    <div class="card edit-modal-card" role="dialog" aria-modal="true" aria-labelledby="tituloModalEdicao">
+      <div class="row-between">
+        <h2 id="tituloModalEdicao" style="margin: 0;">Editar Peça</h2>
+        <button type="button" id="btnFecharModalEdicao" class="btn-secondary" onclick="fecharModalEdicao()">
+          Fechar
+        </button>
+      </div>
+      <p class="form-desc" style="margin-top: 0.3rem;">
+        Atualize os dados da peça ou envie uma nova foto se desejar substituir a atual.
+      </p>
+
+      <form id="formEditarPeca" onsubmit="salvarEdicaoPeca(event)">
+        <input type="hidden" id="editPecaId" />
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="editCategoriaInput">Categoria *</label>
+            <select id="editCategoriaInput" class="input-control" onchange="aoMudarCategoriaEdicao()" required>
+              <option value="">Selecione...</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="editSubcategoriaInput">Subcategoria *</label>
+            <select id="editSubcategoriaInput" class="input-control" required>
+              <option value="">Selecione...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="editDataInput">Data</label>
+            <input type="date" id="editDataInput" class="input-control" />
+          </div>
+
+          <div class="field">
+            <label for="editDisponivelInput">Disponível</label>
+            <select id="editDisponivelInput" class="input-control">
+              <option value="1">1 — Sim (Disponível)</option>
+              <option value="0">0 — Não (Indisponível)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="advanced-grid" style="margin-top: 0; margin-bottom: 1rem;">
+          <div class="field" style="margin-bottom: 0;">
+            <label for="editEstiloInput">Estilo</label>
+            <select id="editEstiloInput" class="input-control">
+              <option value="">Não informar</option>
+              <option value="casual">Casual</option>
+              <option value="esporte">Esporte</option>
+              <option value="social">Social / Alfaiataria</option>
+              <option value="festa">Festa / Elegante</option>
+              <option value="streetwear">Streetwear</option>
+            </select>
+          </div>
+
+          <div class="field" style="margin-bottom: 0;">
+            <label for="editClimaInput">Clima</label>
+            <select id="editClimaInput" class="input-control">
+              <option value="">Não informar</option>
+              <option value="calor">Calor</option>
+              <option value="meia_estacao">Meia Estação</option>
+              <option value="frio">Frio</option>
+              <option value="qualquer">Qualquer Clima</option>
+            </select>
+          </div>
+
+          <div class="field" style="margin-bottom: 0;">
+            <label for="editOcasiaoInput">Ocasião</label>
+            <select id="editOcasiaoInput" class="input-control">
+              <option value="">Não informar</option>
+              <option value="dia_a_dia">Dia a Dia</option>
+              <option value="trabalho">Trabalho</option>
+              <option value="treino">Treino</option>
+              <option value="festa">Festa</option>
+              <option value="viagem">Viagem / Lazer</option>
+            </select>
+          </div>
+
+          <div class="field" style="margin-bottom: 0;">
+            <label for="editCorInput">Cor</label>
+            <select id="editCorInput" class="input-control">
+              <option value="">Não informar</option>
+              <option value="preto">Preto</option>
+              <option value="branco">Branco</option>
+              <option value="cinza">Cinza</option>
+              <option value="bege">Bege / Off-white</option>
+              <option value="marrom">Marrom / Caramelo</option>
+              <option value="azul">Azul</option>
+              <option value="vermelho">Vermelho / Vinho</option>
+              <option value="verde">Verde</option>
+              <option value="rosa">Rosa</option>
+              <option value="estampado">Estampado / Colorido</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="editObsInput">Observações</label>
+          <input
+            type="text"
+            id="editObsInput"
+            class="input-control"
+            maxlength="160"
+            placeholder="Ex.: tecido leve, caimento soltinho..."
+          />
+        </div>
+
+        <div class="field">
+          <label for="editFotoInput">Substituir foto (opcional)</label>
+          <input
+            type="file"
+            id="editFotoInput"
+            class="input-control"
+            accept="image/png,image/jpeg,image/webp"
+            onchange="selecionarFotoEdicao(event)"
+          />
+          <div id="previewEdicaoBox" class="preview-box">
+            <img id="previewEdicaoImg" alt="Prévia da foto da peça" />
+            <span id="previewEdicaoLabel" class="hint">Mantendo foto atual</span>
+          </div>
+        </div>
+
+        <div class="usuario-actions-row" style="margin-top: 0.5rem;">
+          <button type="submit" id="btnSalvarEdicaoPeca" class="btn-primary">Salvar alterações</button>
+        </div>
+        <div id="feedbackEdicaoPeca" class="feedback-box"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

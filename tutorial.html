@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia de Configuração Inicial — Meu Closet | PDS Soluções Digitais</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+
+  <!--
+  =============================================================================
+  CONFERÊNCIA DE ARQUIVOS ESPERADOS NA PASTA img/ DO REPOSITÓRIO
+  -----------------------------------------------------------------------------
+  Envie os 12 prints abaixo para a pasta "img/" na raiz do repositório GitHub:
+    01. img/01-ai-studio-home.png          — Tela inicial do Google AI Studio
+    02. img/02-ai-studio-create-key.png    — Criação da chave de API
+    03. img/03-ai-studio-copy-key.png      — Chave gerada e botão Copiar
+    04. img/04-sheets-extensions-script.png — Menu Extensões > Apps Script na planilha
+    05. img/05-apps-script-properties.png  — Configurações do projeto e Propriedades do script
+    06. img/06-apps-script-deploy-menu.png — Botão Implantar > Nova implantação
+    07. img/07-apps-script-webapp-config.png — Configuração da Nova implantação (App da Web)
+    08. img/08-google-unverified-app.png     — Tela "O Google não verificou este app" (Avançado)
+    09. img/09-google-unsafe-link.png        — Link "Acessar ... (não seguro)" expandido
+    10. img/10-google-permissions-allow.png  — Tela final de permissão (Permitir / Continuar)
+    11. img/11-apps-script-exec-url.png      — Janela final com a URL /exec e botão Copiar
+    12. img/12-closet-connect-studio.png     — Painel "Conectar Meu Estúdio" no Meu Closet
+  =============================================================================
+  -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================================================
+       VARIÁVEIS DE TEMA / ARQUÉTIPOS (MESMA IDENTIDADE VISUAL DO MEU CLOSET)
+       ========================================================================= */
+    :root {
+      --bg-page: #fdf8f6;
+      --bg-surface: #ffffff;
+      --bg-soft: #faf1ed;
+      --bg-accent-soft: #fce8e2;
+      --text-main: #23191c;
+      --text-muted: #67565c;
+      --accent: #c85a7c;
+      --accent-hover: #ad4666;
+      --accent-contrast: #ffffff;
+      --border-subtle: rgba(35, 25, 28, 0.11);
+      --border-strong: rgba(200, 90, 124, 0.35);
+      --shadow-card: 0 12px 32px rgba(35, 25, 28, 0.06);
+      --shadow-float: 0 18px 40px rgba(35, 25, 28, 0.12);
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: "Dancing Script", cursive;
+      --font-heading: "Plus Jakarta Sans", sans-serif;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+      --notice-info-bg: #eef5ff;
+      --notice-info-border: #2563eb;
+      --notice-warn-bg: #fff7ed;
+      --notice-warn-border: #d97706;
+      --notice-danger-bg: #fef2f2;
+      --notice-danger-border: #dc2626;
+      --notice-ok-bg: #ecfdf5;
+      --notice-ok-border: #059669;
+    }
+
+    /* Tema 1: Blogueira (Padrão) */
+    body[data-theme="blogueira"] {
+      --bg-page: #fdf8f6;
+      --bg-surface: #ffffff;
+      --bg-soft: #faf1ed;
+      --bg-accent-soft: #fce8e2;
+      --text-main: #23191c;
+      --text-muted: #67565c;
+      --accent: #c85a7c;
+      --accent-hover: #ad4666;
+      --accent-contrast: #ffffff;
+      --border-subtle: rgba(35, 25, 28, 0.11);
+      --border-strong: rgba(200, 90, 124, 0.38);
+      --font-display: "Dancing Script", cursive;
+      --font-heading: "Plus Jakarta Sans", sans-serif;
+    }
+
+    /* Tema 2: Esporte */
+    body[data-theme="esporte"] {
+      --bg-page: #f2f6fa;
+      --bg-surface: #ffffff;
+      --bg-soft: #e6eef6;
+      --bg-accent-soft: #dbeafe;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-contrast: #ffffff;
+      --border-subtle: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(2, 132, 199, 0.4);
+      --font-display: "Barlow Condensed", sans-serif;
+      --font-heading: "Barlow Condensed", sans-serif;
+    }
+
+    /* Tema 3: Rock */
+    body[data-theme="rock"] {
+      --bg-page: #111114;
+      --bg-surface: #1b1b20;
+      --bg-soft: #24242b;
+      --bg-accent-soft: #2e1d24;
+      --text-main: #f5f5f7;
+      --text-muted: #b3b3be;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --accent-contrast: #ffffff;
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(225, 29, 72, 0.45);
+      --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.45);
+      --shadow-float: 0 20px 44px rgba(0, 0, 0, 0.65);
+      --font-display: "Oswald", sans-serif;
+      --font-heading: "Oswald", sans-serif;
+      --notice-info-bg: rgba(37, 99, 235, 0.16);
+      --notice-info-border: #60a5fa;
+      --notice-warn-bg: rgba(217, 119, 6, 0.16);
+      --notice-warn-border: #fbbf24;
+      --notice-danger-bg: rgba(220, 38, 38, 0.18);
+      --notice-danger-border: #f87171;
+      --notice-ok-bg: rgba(5, 150, 105, 0.16);
+      --notice-ok-border: #34d399;
+    }
+
+    /* Tema 4: Clássica */
+    body[data-theme="classica"] {
+      --bg-page: #faf7f2;
+      --bg-surface: #fffdf9;
+      --bg-soft: #f2ece1;
+      --bg-accent-soft: #ebe1cf;
+      --text-main: #1f1b16;
+      --text-muted: #5c5346;
+      --accent: #8b5e34;
+      --accent-hover: #6e4825;
+      --accent-contrast: #ffffff;
+      --border-subtle: rgba(31, 27, 22, 0.13);
+      --border-strong: rgba(139, 94, 52, 0.4);
+      --font-display: "Cormorant Garamond", serif;
+      --font-heading: "Cormorant Garamond", serif;
+    }
+
+    /* Tema 5: Minimalista */
+    body[data-theme="minimalista"] {
+      --bg-page: #fafafa;
+      --bg-surface: #ffffff;
+      --bg-soft: #f3f4f6;
+      --bg-accent-soft: #e5e7eb;
+      --text-main: #18181b;
+      --text-muted: #52525b;
+      --accent: #18181b;
+      --accent-hover: #3f3f46;
+      --accent-contrast: #ffffff;
+      --border-subtle: rgba(24, 24, 27, 0.12);
+      --border-strong: rgba(24, 24, 27, 0.35);
+      --font-display: "Plus Jakarta Sans", sans-serif;
+      --font-heading: "Plus Jakarta Sans", sans-serif;
+    }
+
+    /* =========================================================================
+       RESET E BASE
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      font-size: 16px;
+      transition: background-color 0.28s ease, color 0.28s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code, .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.9em;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+      padding: 2px 7px;
+      border-radius: 6px;
+      word-break: break-word;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* =========================================================================
+       BARRA DE PROGRESSO SUPERIOR
+       ========================================================================= */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--border-subtle);
+      z-index: 120;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.15s ease-out;
+    }
+
+    /* =========================================================================
+       CABEÇALHO E NAVEGAÇÃO
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 4px;
+      z-index: 100;
+      background: color-mix(in srgb, var(--bg-surface) 90%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1;
+      letter-spacing: 0.01em;
+    }
+
+    body[data-theme="esporte"] .brand-logo,
+    body[data-theme="rock"] .brand-logo {
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      background: var(--bg-soft);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--accent-contrast);
+    }
+
+    .btn-copy {
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    .btn-copy.copied {
+      background: var(--notice-ok-border);
+      border-color: var(--notice-ok-border);
+      color: #ffffff;
+    }
+
+    /* Seletor de Temas / Arquétipos */
+    .theme-switcher-bar {
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 0;
+    }
+
+    .theme-switcher-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .theme-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .theme-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .theme-pill {
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-pill:hover {
+      border-color: var(--accent);
+    }
+
+    .theme-pill.active {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+
+    /* Navegação rápida de blocos */
+    .quick-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 0 4px;
+      scrollbar-width: thin;
+    }
+
+    .quick-nav a {
+      white-space: nowrap;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .quick-nav a:hover {
+      background: var(--bg-accent-soft);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* =========================================================================
+       HERO / INTRODUÇÃO
+       ========================================================================= */
+    .hero {
+      padding: 40px 0 24px;
+    }
+
+    .hero-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--bg-accent-soft);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text-main);
+    }
+
+    .subtitle-brand {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 18px;
+    }
+
+    .hero-copy p {
+      margin: 0 0 14px;
+      color: var(--text-main);
+    }
+
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .meta-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .meta-box strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .meta-box span {
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       CHECKLIST INTERATIVO DE PROGRESSO (LOCALSTORAGE)
+       ========================================================================= */
+    .tracker-section {
+      margin: 24px 0 32px;
+    }
+
+    .tracker-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .tracker-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .tracker-header h2 {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+    }
+
+    .tracker-status {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .checklist-bar-outer {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-soft);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 18px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .checklist-bar-inner {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.9rem;
+      transition: all 0.18s ease;
+    }
+
+    .check-item:hover {
+      border-color: var(--accent);
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item.done span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       BLOCOS PRINCIPAIS E PASSOS
+       ========================================================================= */
+    .tutorial-block {
+      margin: 36px 0;
+    }
+
+    .block-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .block-banner h2 {
+      margin: 0 0 8px;
+      font-family: var(--font-heading);
+      font-size: clamp(1.45rem, 2.8vw, 1.9rem);
+      color: var(--text-main);
+    }
+
+    .block-banner p {
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    .step-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .step-title {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      color: var(--text-main);
+    }
+
+    .step-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .step-list {
+      margin: 12px 0 18px;
+      padding-left: 22px;
+    }
+
+    .step-list li {
+      margin-bottom: 8px;
+    }
+
+    .step-list ul {
+      margin-top: 6px;
+      padding-left: 20px;
+    }
+
+    .copy-snippet {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 4px 8px;
+      margin: 2px 4px 2px 0;
+      vertical-align: middle;
+    }
+
+    .copy-snippet code {
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       CAIXAS DE AVISO E SEGURANÇA
+       ========================================================================= */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin: 16px 0;
+      border: 1px solid var(--border-subtle);
+      border-left-width: 4px;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .callout p:last-child {
+      margin-bottom: 0;
+    }
+
+    .callout-info {
+      background: var(--notice-info-bg);
+      border-left-color: var(--notice-info-border);
+    }
+
+    .callout-warn {
+      background: var(--notice-warn-bg);
+      border-left-color: var(--notice-warn-border);
+    }
+
+    .callout-danger {
+      background: var(--notice-danger-bg);
+      border-left-color: var(--notice-danger-border);
+    }
+
+    .callout-ok {
+      background: var(--notice-ok-bg);
+      border-left-color: var(--notice-ok-border);
+    }
+
+    /* =========================================================================
+       BLOCO DE IMAGEM / CAPTURA DE TELA (PASTA img/)
+       ========================================================================= */
+    .screenshot-box {
+      margin: 18px 0 6px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .screenshot-meta-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .screenshot-tag {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    .screenshot-path {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .screenshot-details {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .screenshot-details p {
+      margin: 4px 0;
+    }
+
+    .screenshot-details strong {
+      color: var(--text-main);
+    }
+
+    .screenshot-figure {
+      margin: 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .screenshot-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 520px;
+      object-fit: contain;
+      background: var(--bg-surface);
+    }
+
+    .screenshot-figure figcaption {
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* Fallback quando a imagem ainda não existe na pasta img/ */
+    .img-missing-fallback {
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      background: var(--bg-surface);
+      text-align: left;
+    }
+
+    .img-missing-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--bg-accent-soft);
+      color: var(--accent);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 8px;
+    }
+
+    .img-missing-fallback h4 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    .img-missing-fallback p {
+      margin: 4px 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       TROUBLESHOOTING / SOLUÇÃO DE ERROS
+       ========================================================================= */
+    .trouble-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .trouble-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      color: var(--text-main);
+    }
+
+    .trouble-card p {
+      margin: 6px 0;
+    }
+
+    /* =========================================================================
+       CONFERÊNCIA DE ARQUIVOS img/ E RODAPÉ
+       ========================================================================= */
+    .asset-reference-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin: 28px 0 36px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .asset-reference-card h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+    }
+
+    .asset-table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+    }
+
+    table.asset-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    table.asset-table th,
+    table.asset-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    table.asset-table th {
+      background: var(--bg-soft);
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .site-footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      padding: 28px 0;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      box-shadow: var(--shadow-float);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .hero-card,
+      .step-card,
+      .block-banner,
+      .tracker-card,
+      .asset-reference-card {
+        padding: 20px 16px;
+      }
+
+      .brand-logo {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body data-theme="blogueira">
+  <!-- Barra de progresso de leitura -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="readingProgress"></div>
+  </div>
+
+  <!-- Cabeçalho principal -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="brand-group">
+          <a href="#topo" class="brand-logo">Meu Closet</a>
+          <span class="brand-tag">Guia de Configuração</span>
+        </div>
+
+        <nav class="header-actions" aria-label="Navegação principal do aplicativo">
+          <a href="lp_closet.html" class="btn">Página Inicial</a>
+          <a href="index.html" class="btn btn-primary">Abrir Meu Closet</a>
+        </nav>
+      </div>      
+      
+    </div>
+  </header>
+
+  <main id="topo" class="container">
+    <!-- Hero / Introdução -->
+    <section class="hero">
+      <div class="hero-card">
+        <span class="eyebrow">Configuração Passo a Passo • Sem Código</span>
+        <h1>Guia de Configuração Inicial — Meu Closet</h1>
+        <p class="subtitle-brand">Desenvolvido por <strong>PDS Soluções Digitais</strong></p>
+
+        <div class="hero-copy">
+          <p>
+            Seja muito bem-vindo(a) ao <strong>Meu Closet</strong>! Para que o seu estúdio funcione de forma
+            <strong>100% privada e segura</strong> na sua própria conta do Google, vamos fazer uma
+            configuração rápida dividida em <strong>3 blocos simples</strong>.
+          </p>
+          <p>
+            Não se preocupe se você nunca mexeu nessas telas antes: você não precisa entender de programação.
+            Basta seguir o passo a passo abaixo com calma. Todo o processo leva cerca de <strong>5 a 8 minutos</strong>
+            e é feito <strong>uma única vez</strong>.
+          </p>
+        </div>
+
+        <div class="callout callout-info">
+          <div class="callout-title">💡 Dica de ouro antes de começar</div>
+          <p>
+            Faça todo este processo pelo computador (notebook ou desktop) usando o navegador Google Chrome e
+            certifique-se de estar logado na <strong>mesma conta Google (Gmail)</strong> em todas as abas.
+          </p>
+        </div>
+
+        <div class="hero-meta-grid">
+          <div class="meta-box">
+            <strong>Tempo estimado</strong>
+            <span>5 a 8 minutos (feito uma única vez)</span>
+          </div>
+          <div class="meta-box">
+            <strong>Pré-requisitos</strong>
+            <span>Cópia da planilha Meu Closet + conta Google</span>
+          </div>
+          <div class="meta-box">
+            <strong>O que será configurado</strong>
+            <span>Chave AI Studio + Conexão com a Planilha (/exec)</span>
+          </div>
+        </div>
+      </div>
+    </section>        <!-- =======================================================================
+         BLOCO 1 — CRIAÇÃO DA CHAVE DE API NO GOOGLE AI STUDIO
+         ======================================================================= -->
+    <section id="bloco-1" class="tutorial-block">
+      <div class="block-banner">
+        <span class="eyebrow">Bloco 1 de 3</span>
+        <h2>Bloco 1 — Criando sua Chave de Inteligência Artificial (Google AI Studio)</h2>
+        <p>
+          A chave de API funciona como uma "senha técnica" gratuita que permite ao <strong>Meu Closet</strong>
+          conversar com a inteligência artificial do Google para analisar suas peças e montar sugestões de looks.
+        </p>
+      </div>
+
+      <!-- Passo 1 -->
+      <article class="step-card" id="passo-1">
+        <div class="step-header">
+          <h3 class="step-title">Passo 1: Acessar o Google AI Studio</h3>
+          <span class="step-badge">Bloco 1 • Etapa 1 de 3</span>
+        </div>
+        <ol class="step-list">
+          <li>
+            Abra uma nova aba no seu navegador e acesse:
+            <span class="copy-snippet">
+              <code>https://aistudio.google.com</code>
+              
+            </span>
+          </li>
+          <li>
+            Caso apareça uma tela pedindo para aceitar os termos de uso do Google AI Studio na primeira visita,
+            marque a caixa de aceite e clique em <strong>Continue</strong> (Continuar).
+          </li>
+        </ol>
+
+        <div class="screenshot-box">
+          <div class="screenshot-meta-header">
+            
+          </div>
+          <div class="screenshot-details">
+            
+          </div>
+          <figure class="screenshot-figure">
+            <img
+              src="img/01-ai-studio-home.png"
+              alt="Tela inicial do Google AI Studio logada na conta Google, destacando o botão Get API key no menu lateral esquerdo e o perfil no canto superior direito"
+              loading="lazy"
+              onerror="handleImageFallback(this, 'IMAGEM 01 — Tela inicial do Google AI Studio', 'img/01-ai-studio-home.png', 'Página inicial do Google AI Studio logada na conta Google, com menu lateral esquerdo e área principal.', 'Botão Get API key no menu lateral esquerdo e ícone de perfil no canto superior direito.')"
+            />
+            <figcaption>Imagem 01 — Tela inicial do Google AI Studio com destaque em Get API key e perfil logado.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Passo 2 -->
+      <article class="step-card" id="passo-2">
+        <div class="step-header">
+          <h3 class="step-title">Passo 2: Gerar sua chave de API gratuita</h3>
+          <span class="step-badge">Bloco 1 • Etapa 2 de 3</span>
+        </div>
+        <ol class="step-list">
+          <li>No menu lateral esquerdo, clique em <strong>Get API key</strong>.</li>
+          <li>Na tela seguinte, clique no botão azul <strong>Create API key</strong> (Criar chave de API).</li>
+          <li>
+            Se aparecer uma janela pedindo para escolher um projeto do Google Cloud, clique em
+            <strong>Create API key in new project</strong> (Criar chave de API em um novo projeto) e aguarde alguns segundos.
+          </li>
+        </ol>
+
+        <div class="screenshot-box">
+          <div class="screenshot-meta-header">
+            
+          </div>
+          <div class="screenshot-details">
+            
+          </div>
+          <figure class="screenshot-figure">
+            <img
+              src="img/02-ai-studio-create-key.png"
+              alt="Tela API keys no Google AI Studio destacando o botão Create API key e a criação em novo projeto"
+              loading="lazy"
+              onerror="handleImageFallback(this, 'IMAGEM 02 — Criação da chave de API', 'img/02-ai-studio-create-key.png', 'Tela API keys com o botão azul de criação visível e/ou modal de seleção de projeto.', 'Botão Create API key e, se aplicável, Create API key in new project.')"
+            />
+            <figcaption>Imagem 02 — Geração da chave de API no Google AI Studio.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Passo 3 -->
+      <article class="step-card" id="passo-3">
+        <div class="step-header">
+          <h3 class="step-title">Passo 3: Copiar e proteger sua chave</h3>
+          <span class="step-badge">Bloco 1 • Etapa 3 de 3</span>
+        </div>
+        <ol class="step-list">
+          <li>Assim que a chave for gerada, aparecerá um código longo começando com <code>AIza...</code>.</li>
+          <li>Clique no botão <strong>Copy</strong> (Copiar) ao lado do código.</li>
+          <li>
+            Deixe essa aba aberta ou cole a chave temporariamente em um bloco de notas apenas para não perdê-la
+            enquanto vamos para a próxima etapa.
+          </li>
+        </ol>
+
+        <div class="screenshot-box">
+          
+          <figure class="screenshot-figure">
+            <img
+              src="img/03-ai-studio-copy-key.png"
+              alt="Modal de chave de API gerada no Google AI Studio com início AIza e botão Copy destacado"
+              loading="lazy"
+              onerror="handleImageFallback(this, 'IMAGEM 03 — Chave gerada e botão Copiar', 'img/03-ai-studio-copy-key.png', 'Janela modal exibindo a chave gerada (parcialmente borrada por segurança, exibindo apenas o início AIza...) e o botão de cópia.', 'Botão Copy ao lado do campo da chave.')"
+            />
+            <figcaption>Imagem 03 — Cópia da chave de API iniciada por AIza...</figcaption>
+          </figure>
+        </div>
+
+        <div class="callout callout-danger">
+          <div class="callout-title">🔒 Aviso de Segurança Importante</div>
+          <p>
+            Nunca envie sua chave de API (<code>AIza...</code>) em grupos de WhatsApp, redes sociais ou para terceiros.
+            Ela pertence exclusivamente à sua conta Google e controla o seu limite gratuito de uso da inteligência artificial.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- =======================================================================
+         BLOCO 2 — IMPLANTAÇÃO DO GOOGLE APPS SCRIPT NA CÓPIA DA PLANILHA
+         ======================================================================= -->
+    <section id="bloco-2" class="tutorial-block">
+      <div class="block-banner">
+        <span class="eyebrow">Bloco 2 de 3</span>
+        <h2>Bloco 2 — Configurando e Publicando o Estúdio na sua Planilha (Google Apps Script)</h2>
+        <p>
+          Agora vamos colocar a chave que você acabou de copiar dentro da sua cópia da planilha do <strong>Meu Closet</strong>
+          e ativar o sistema como um aplicativo particular na sua conta.
+        </p>
+      </div>
+
+      <!-- Passo 4 -->
+      <article class="step-card" id="passo-4">
+        <div class="step-header">
+          <h3 class="step-title">Passo 4: Ativar a Chave AI Studio</h3>
+          <span class="step-badge">Bloco 2 • Etapa 1 de 6</span>
+        </div>
+        <ol class="step-list">
+          <li>Abra a <strong>sua cópia da planilha do Meu Closet</strong> no Google Planilhas (aquela que você salvou no seu Google Drive).</li>
+          <li>Clique em <strong>Ativar IA</strong> e aguarde a conclusão do script.</li>
+          <li>
+            cole a <strong>chave de API</strong> que você copiou no Passo 3.
+          </li>
+        </ol>
+
+        <div class="screenshot-box">
+          
+          <figure class="screenshot-figure">
+            <img
+              src="img/04-sheets-extensions-script.png"
+              alt="Planilha Meu Closet no Google Planilhas com o menu Extensões aberto e opção Apps Script destacada"
+              loading="lazy"
+              onerror="handleImageFallback(this, 'IMAGEM 04 — Menu Extensões > Apps Script na planilha', 'img/04-sheets-extensions-script.png', 'Planilha do Meu Closet aberta no Google Planilhas, com o menu superior Extensões expandido.', 'Item Extensões na barra superior e opção Apps Script dentro do menu suspenso.')"
+            />
+            <figcaption>Imagem 04 — Acessando Extensões &gt; Apps Script na sua cópia da planilha.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Passo 5 -->
+      <article class="step-card" id="passo-5">
+        <div class="step-header">
+          <h3 class="step-title">Passo 5: Criar a Pasta "Meu_Closet_Imagens" no Drive</h3>
+          <span class="step-badge">Bloco 2 • Etapa 2 de 6</span>
+        </div>
+        <ol class="step-list">
+          <li>Clique no botão <strong>Criar Pasta</strong>da sua planilha</li>
+          <li>Aguarde o script e confirme (ok)</li>
+          
+        </ol>
+
+        <div class="screenshot-box">
+          <div class="screenshot-meta-header">
+            
+          </div>
+          <figure class="screenshot-figure">
+            <img
+              src="img/05-apps-script-properties.png"
+              alt="Configurações do projeto no Google Apps Script exibindo Propriedades do script e botão Salvar propriedades do script"
+              loading="lazy"
+              onerror="handleImageFallback(this, 'IMAGEM 05 — Configurações do projeto e Propriedades do script', 'img/05-apps-script-properties.png', 'Tela Configurações do projeto do Apps Script rolada até a parte inferior, mostrando a tabela de Propriedades do script preenchida.', 'Ícone de Engrenagem (Configurações do projeto), campos Propriedade e Valor, e botão azul Salvar propriedades do script.')"
+            />
+            <figcaption>Imagem 05 — Salvando a chave de API em Propriedades do script.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Passo 6 -->
+      <article class="step-card" id="passo-6">
+        <div class="step-header">
+          <h3 class="step-title">Passo 6: Iniciar a implantação App da Web</h3>
+          <span class="step-badge">Bloco 2 • Etapa 3 de 6</span>
+        </div>
+        <ol class="step-list">
+          <li>Acesse a opção <strong>Extensões</strong> no menu da planilha e clique em <strong>Apps Script</strong></li>
+          <li>No canto superior direito da tela, clique no botão azul <strong>Implantar</strong> e selecione <strong>Nova implantação</strong>.</li>
+        </ol>
+
+        <div class="screenshot-box">
+          <div class="screenshot-meta-header">
+            
+          </div>
+          <figure class="screenshot-figure">
+            <img
+              src="img/06-apps-script-deploy-menu.png"
+              alt="Editor do Google Apps Script com menu Implantar aberto mostrando Nova implantação"
+              loading="lazy"
+              onerror="handleImageFallback(this, 'IMAGEM 06 — Botão Implantar > Nova implantação', 'img/06-apps-script-deploy-menu.png', 'Tela principal do editor Apps Script com o menu suspenso do botão Implantar aberto.', 'Botão azul Implantar no canto superior direito e primeira opção Nova implantação.')"
+            />
+            <figcaption>Imagem 06 — Iniciando uma nova implantação no Google Apps Script.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Passo 7 -->
+      <article class="step-card" id="passo-7">
+        <div class="step-header">
+          <h3 class="step-title">Passo 7: Escolher o tipo "App da Web" e configurar os acessos</h3>
+          <span class="step-badge">Bloco 2 • Etapa 4 de 6</span>
+        </div>
+        <p>Na janela <strong>Nova implantação</strong> que se abriu, siga esta ordem exata:</p>
+        <ol class="step-list">
+          <li>No canto superior esquerdo da janela (ao lado de <em>"Selecionar tipo"</em>), clique no ícone de <strong>Engrenagem</strong> e marque <strong>App da Web</strong>.</li>
+          <li>
+            Preencha os campos da seguinte forma:
+            <ul>
+              <li><strong>Descrição:</strong> escreva <code>Versão 1</code> (ou deixe em branco).</li>
+              <li><strong>Executar como:</strong> deixe selecionado <strong>Eu (seu_email@gmail.com)</strong>.</li>
+              <li>
+                <strong>Quem tem acesso:</strong> clique na setinha e mude para <strong>Qualquer pessoa</strong>.
+                <em>(Não se assuste com esse nome: isso apenas permite que a página web do Meu Closet consiga conversar com a sua planilha sem bloquear o navegador).</em>
+              </li>
+            </ul>
+          </li>
+          <li>Clique no botão azul <strong>Implantar</strong>.</li>
+        </ol>
+
+        <div class="screenshot-box">
+          <div class="screenshot-meta-header">
+            
+          </div>
+          <figure class="screenshot-figure">
+            <img
+              src="img/07-apps-script-webapp-config.png"
+              alt="Modal Nova implantação configurada como App da Web, Executar como Eu e Quem tem acesso Qualquer pessoa"
+              loading="lazy"
+              onerror="handleImageFallback(this, 'IMAGEM 07 — Configuração da Nova implantação (App da Web)', 'img/07-apps-script-webapp-config.png', 'Janela modal Nova implantação já configurada com o tipo App da Web.', 'Seletor de tipo App da Web, campo Executar como: Eu, campo Quem tem acesso: Qualquer pessoa e botão azul Implantar.')"
+            />
+            <figcaption>Imagem 07 — Configuração correta de App da Web e permissões de acesso.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Passo 8 -->
+      <article class="step-card" id="passo-8">
+        <div class="step-header">
+          <h3 class="step-title">Passo 8: Autorizar o acesso (e passar pelo aviso de segurança do Google com tranquilidade)</h3>
+          <span class="step-badge">Bloco 2 • Etapa 5 de 6</span>
+        </div>
+
+        <div class="callout callout-warn">
+          <div class="callout-title">🛡️ Por que o Google exibe esse aviso?</div>
+          <p>
+            Como o script está rodando na <strong>sua própria planilha</strong> e não é um aplicativo público da loja do Google,
+            o Google exibe um aviso padrão perguntando se você confia no código que você mesmo está ativando.
+            Isso é <strong>100% normal e esperado</strong>.
+          </p>
+        </div>
+
+        <p>Siga estes cliques sem medo:</p>
+        <ol class="step-list">
+          <li>Na janela <em>"Autorização necessária"</em>, clique em <strong>Autorizar acesso</strong>.</li>
+          <li>Escolha a <strong>sua conta Google</strong> na janela que abrir.</li>
+          <li>Aparecerá uma tela com o aviso: <strong>"O Google não verificou este app"</strong>.</li>
+          <li>No canto inferior esquerdo dessa janela, clique no link discreto <strong>Avançado</strong>.</li>
+        </ol>
+
+        <div class="screenshot-box">
+          
+          <figure class="screenshot-figure">
+            <img
+              src="img/08-google-unverified-app.png"
+              alt="Aviso do Google dizendo O Google não verificou este app com destaque no link Avançado no canto inferior esquerdo"
+              loading="lazy"
+              onerror="handleImageFallback(this, 'IMAGEM 08 — Tela \"O Google não verificou este app\" com botão Avançado', 'img/08-google-unverified-app.png', 'Janela pop-up de segurança do Google mostrando o triângulo de alerta e o texto O Google não verificou este app.', 'Link Avançado no canto inferior esquerdo da janela.')"
+            />
+            <figcaption>Imagem 08 — Clique em "Avançado" no canto inferior esquerdo.</figcaption>
+          </figure>
+        </div>
+
+        <ol class="step-list" start="5">
+          <li>
+            O texto vai expandir. Clique no link <strong>Acessar [Nome do Projeto] (não seguro)</strong> na parte inferior.
+            <em>(O Google usa a expressão "não seguro" apenas porque o script é privado seu e não passou por auditoria comercial).</em>
+          </li>
+        </ol>
+
+        <ol class="step-list" start="6">
+          <li>Na última tela de permissões, marque todas as caixas de seleção (caso apareçam) e clique no botão <strong>Permitir</strong> (ou <strong>Continuar</strong>).</li>
+        </ol>
+
+        <div class="screenshot-box">
+          
+          <figure class="screenshot-figure">
+            <img
+              src="img/10-google-permissions-allow.png"
+              alt="Tela final de consentimento de permissões do Google com botão Permitir ou Continuar destacado"
+              loading="lazy"
+              onerror="handleImageFallback(this, 'IMAGEM 10 — Tela final de permissão (Permitir / Continuar)', 'img/10-google-permissions-allow.png', 'Tela de consentimento mostrando os ícones do Google Planilhas/Apps Script e o botão de confirmação final.', 'Eventuais caixas de seleção de permissão e o botão Permitir (ou Continuar).')"
+            />
+            <figcaption>Imagem 10 — Confirmação final de permissões na sua conta Google.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Passo 9 -->
+      <article class="step-card" id="passo-9">
+        <div class="step-header">
+          <h3 class="step-title">Passo 9: Copiar a URL final (<code>/exec</code>)</h3>
+          <span class="step-badge">Bloco 2 • Etapa 6 de 6</span>
+        </div>
+        <ol class="step-list">
+          <li>Após autorizar, o Google concluirá a implantação e mostrará a janela <strong>"Implantação atualizada"</strong>.</li>
+          <li>Localize a seção <strong>App da Web</strong> e o campo <strong>URL</strong>.</li>
+          <li>Confira se o endereço começa com <code>https://script.google.com/macros/s/...</code> e <strong>termina exatamente com <code>/exec</code></strong>.</li>
+          <li>Clique no botão <strong>Copiar</strong> logo abaixo da URL e depois clique em <strong>Concluído</strong>.</li>
+        </ol>
+
+        <div class="screenshot-box">
+          
+          <figure class="screenshot-figure">
+            <img
+              src="img/11-apps-script-exec-url.png"
+              alt="Janela de implantação concluída exibindo a URL do App da Web terminada em /exec e botão Copiar"
+              loading="lazy"
+              onerror="handleImageFallback(this, 'IMAGEM 11 — Janela final com a URL /exec e botão Copiar', 'img/11-apps-script-exec-url.png', 'Janela de conclusão da implantação mostrando o link completo terminado em /exec.', 'Final /exec da URL e botão Copiar.')"
+            />
+            <figcaption>Imagem 11 — Copiando a URL do App da Web terminada em /exec.</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <!-- =======================================================================
+         BLOCO 3 — CONECTANDO O ESTÚDIO NO MEU CLOSET
+         ======================================================================= -->
+    <section id="bloco-3" class="tutorial-block">
+      <div class="block-banner">
+        <span class="eyebrow">Bloco 3 de 3</span>
+        <h2>Bloco 3 — Conectando o Estúdio no Meu Closet</h2>
+        <p>Agora falta apenas colar esse endereço na tela do aplicativo!</p>
+      </div>
+
+      <!-- Passo 10 -->
+      <article class="step-card" id="passo-10">
+        <div class="step-header">
+          <h3 class="step-title">Passo 10: Conectar no painel "Conectar Meu Estúdio"</h3>
+          <span class="step-badge">Bloco 3 • Etapa 1 de 1</span>
+        </div>
+        <ol class="step-list">
+          <li>Abra a interface web do <strong>Meu Closet</strong> no seu navegador.</li>
+          <li>Localize o painel ou botão <strong>Conectar Meu Estúdio</strong>.</li>
+          <li>Cole a URL que você acabou de copiar (terminada em <code>/exec</code>) no campo indicado e clique em <strong>Salvar / Conectar</strong>.</li>
+          <li>
+            <strong>Dica para usar no celular:</strong> Dentro desse mesmo painel, você pode gerar ou copiar o
+            <strong>Link Direto</strong> do seu estúdio e enviá-lo para o seu próprio WhatsApp. Assim, ao abrir esse link
+            no celular, o <strong>Meu Closet</strong> já abre conectado à sua planilha sem precisar repetir toda essa configuração!
+          </li>
+        </ol>
+
+        <div class="screenshot-box">
+          
+          <figure class="screenshot-figure">
+            <img
+              src="img/12-closet-connect-studio.png"
+              alt="Painel Conectar Meu Estúdio na interface do Meu Closet com campo da URL /exec e opção de Link Direto"
+              loading="lazy"
+              onerror="handleImageFallback(this, 'IMAGEM 12 — Painel \"Conectar Meu Estúdio\" no Meu Closet', 'img/12-closet-connect-studio.png', 'Tela da aplicação web Meu Closet exibindo o painel Conectar Meu Estúdio com o campo de URL colado e a opção de Link Direto.', 'Campo de texto onde a URL /exec é colada, botão de conexão/salvamento e botão de copiar o Link Direto para outros aparelhos.')"
+            />
+            <figcaption>Imagem 12 — Conectando a URL /exec no painel "Conectar Meu Estúdio".</figcaption>
+          </figure>
+        </div>
+
+        <div class="callout callout-ok">
+          <div class="callout-title">✅ Tudo pronto!</div>
+          <p>
+            Com o link de acesso ao banco de dados e a chave de conexão com a IA configurada, seu <strong>Meu Closet</strong>
+            já está conectado e pronto para uso! 💫
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- =======================================================================
+         SOLUÇÃO DE ERROS
+         ======================================================================= -->
+    <section id="solucao-erros" class="tutorial-block">
+      <div class="block-banner">
+        <span class="eyebrow">Suporte Rápido</span>
+        <h2>O que fazer se der erro? (Soluções Rápidas)</h2>
+        <p>
+          Se algo não funcionar logo na primeira tentativa, confira estes 4 pontos — eles resolvem praticamente todos os casos:
+        </p>
+      </div>
+
+      <article class="trouble-card">
+        <h3>1. Erro de conexão ou "URL inválida" no Meu Closet</h3>
+        <p><strong>Causa comum:</strong> Você copiou o link da barra de endereços do navegador (que termina em <code>/edit</code>) em vez do link gerado na implantação.</p>
+        <p>
+          <strong>Solução:</strong> O link correto <strong>sempre</strong> começa com <code>https://script.google.com/macros/s/</code>
+          e termina em <strong><code>/exec</code></strong>. Se perdeu o link, volte no Apps Script, clique em
+          <strong>Implantar &gt; Gerenciar implantações</strong> e copie a URL do App da Web novamente.
+        </p>
+      </article>
+
+      <article class="trouble-card">
+        <h3>2. Erro de permissão ou "Acesso negado" ao abrir pelo celular</h3>
+        <p><strong>Causa comum:</strong> Na implantação, o campo <em>"Quem tem acesso" </em> ficou marcado como <em>"Somente eu"</em> em vez de <em>"Qualquer pessoa"</em>, ou você está logado em mais de uma conta Gmail no mesmo navegador.</p>
+        <p>
+          <strong>Solução:</strong> No Apps Script, vá em <strong>Implantar &gt; Gerenciar implantações</strong>,
+          clique no ícone de <strong>lápis (Editar)</strong>, mude <em>"Quem tem acesso"</em> para <strong>Qualquer pessoa</strong>
+          e clique em <strong>Implantar</strong>.
+        </p>
+      </article>
+
+      <article class="trouble-card">
+        <h3>3. A IA não gera looks ou retorna erro de chave</h3>
+        <p><strong>Causa comum:</strong> Espaços em branco antes ou depois da chave de API na hora de colar, ou o nome da propriedade foi digitado errado.</p>
+        <p>
+          <strong>Solução:</strong> Volte em <strong>Configurações do projeto &gt; Propriedades do script</strong> (Passo 5),
+          confira se não há espaços extras na chave <code>AIza...</code> e clique em <strong>Salvar propriedades do script</strong>.
+        </p>
+      </article>
+
+      <article class="trouble-card">
+        <h3>4. Alterei uma configuração ou propriedade, mas nada mudou no app</h3>
+        <p><strong>Causa comum:</strong> No Google Apps Script, clicar apenas no disquete de "Salvar" não atualiza o link <code>/exec</code> que já está no ar.</p>
+        <p>
+          <strong>Solução:</strong> Sempre que fizer qualquer ajuste no projeto, clique em
+          <strong>Implantar &gt; Gerenciar implantações</strong>, clique no ícone de <strong>lápis (Editar)</strong> no canto
+          superior direito, mude a <strong>Versão</strong> para <strong>Nova versão</strong> e clique em <strong>Implantar</strong>.
+        </p>
+      </article>
+    </section>
+
+    
+  </main>
+
+  <!-- Botão flutuante Voltar ao topo -->
+  <button type="button" class="btn btn-primary back-to-top" id="backToTopBtn" aria-label="Voltar ao topo da página">
+    ↑ Topo
+  </button>
+
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong>Meu Closet</strong> — Desenvolvido por <strong>PDS Soluções Digitais</strong>. Todos os direitos reservados.
+        </div>
+        <div class="footer-links">
+          <a href="lp_closet.html">Página Inicial</a>
+          <a href="index.html">Aplicação Meu Closet</a>
+          <a href="#topo">Voltar ao início</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const THEME_STORAGE_KEY = "meu_closet_tutorial_theme_v1";
+      const CHECKLIST_STORAGE_KEY = "meu_closet_tutorial_checklist_v1";
+
+      /* -----------------------------------------------------------------------
+         1. SELETOR DE TEMAS / ARQUÉTIPOS
+         ----------------------------------------------------------------------- */
+      const themeButtons = document.querySelectorAll("[data-theme-choice]");
+
+      function applyTheme(themeName) {
+        const validThemes = ["blogueira", "esporte", "rock", "classica", "minimalista"];
+        const chosen = validThemes.includes(themeName) ? themeName : "blogueira";
+        document.body.setAttribute("data-theme", chosen);
+
+        themeButtons.forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-theme-choice") === chosen);
+        });
+
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, chosen);
+        } catch (err) {
+          // Ignora erro de armazenamento em modo privado restrito
+        }
+      }
+
+      themeButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyTheme(btn.getAttribute("data-theme-choice"));
+        });
+      });
+
+      try {
+        const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+        if (savedTheme) applyTheme(savedTheme);
+      } catch (err) {
+        applyTheme("blogueira");
+      }
+
+      /* -----------------------------------------------------------------------
+         2. CHECKLIST INTERATIVO SALVO EM LOCALSTORAGE
+         ----------------------------------------------------------------------- */
+      const checkItems = Array.from(document.querySelectorAll("#interactiveChecklist .check-item"));
+      const progressLabel = document.getElementById("progressLabel");
+      const checklistBar = document.getElementById("checklistBar");
+      const resetChecklistBtn = document.getElementById("resetChecklistBtn");
+
+      function readSavedChecklist() {
+        try {
+          const raw = localStorage.getItem(CHECKLIST_STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      function saveChecklistState(stateObj) {
+        try {
+          localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(stateObj));
+        } catch (err) {
+          // Ignora erro de armazenamento
+        }
+      }
+
+      function updateChecklistUI() {
+        const total = checkItems.length;
+        const completed = checkItems.filter((item) => item.querySelector("input").checked).length;
+        const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+        progressLabel.textContent = `${completed} de ${total} etapas concluídas (${pct}%)`;
+        checklistBar.style.width = `${pct}%`;
+
+        checkItems.forEach((item) => {
+          const checked = item.querySelector("input").checked;
+          item.classList.toggle("done", checked);
+        });
+      }
+
+      const savedState = readSavedChecklist();
+      checkItems.forEach((item) => {
+        const stepId = item.getAttribute("data-step-id");
+        const checkbox = item.querySelector("input");
+        if (savedState[stepId]) {
+          checkbox.checked = true;
+        }
+
+        checkbox.addEventListener("change", () => {
+          const currentState = readSavedChecklist();
+          currentState[stepId] = checkbox.checked;
+          saveChecklistState(currentState);
+          updateChecklistUI();
+        });
+      });
+
+      resetChecklistBtn.addEventListener("click", () => {
+        checkItems.forEach((item) => {
+          item.querySelector("input").checked = false;
+        });
+        saveChecklistState({});
+        updateChecklistUI();
+      });
+
+      updateChecklistUI();
+
+      /* -----------------------------------------------------------------------
+         3. BOTÕES DE COPIAR TRECHOS ÚTEIS
+         ----------------------------------------------------------------------- */
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const textToCopy = btn.getAttribute("data-copy");
+          const originalLabel = btn.textContent;
+
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(textToCopy);
+            } else {
+              const tempInput = document.createElement("textarea");
+              tempInput.value = textToCopy;
+              document.body.appendChild(tempInput);
+              tempInput.select();
+              document.execCommand("copy");
+              document.body.removeChild(tempInput);
+            }
+
+            btn.textContent = "Copiado!";
+            btn.classList.add("copied");
+            setTimeout(() => {
+              btn.textContent = originalLabel;
+              btn.classList.remove("copied");
+            }, 1800);
+          } catch (err) {
+            btn.textContent = "Erro ao copiar";
+            setTimeout(() => {
+              btn.textContent = originalLabel;
+            }, 1800);
+          }
+        });
+      });
+
+      /* -----------------------------------------------------------------------
+         4. BARRA DE PROGRESSO DE LEITURA E BOTÃO VOLTAR AO TOPO
+         ----------------------------------------------------------------------- */
+      const readingProgress = document.getElementById("readingProgress");
+      const backToTopBtn = document.getElementById("backToTopBtn");
+
+      function onScroll() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progressPct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        readingProgress.style.width = `${progressPct}%`;
+
+        if (scrollTop > 420) {
+          backToTopBtn.classList.add("visible");
+        } else {
+          backToTopBtn.classList.remove("visible");
+        }
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      backToTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    })();
+
+    /* -------------------------------------------------------------------------
+       5. FALLBACK AMIGÁVEL PARA IMAGENS AINDA NÃO ENVIADAS EM img/
+       ------------------------------------------------------------------------- */
+    function handleImageFallback(imgEl, title, expectedPath, whatToShow, whatToHighlight) {
+      const figureEl = imgEl.closest("figure");
+      if (!figureEl) return;
+
+      const fallbackBox = document.createElement("div");
+      fallbackBox.className = "img-missing-fallback";
+      fallbackBox.innerHTML = `
+        <span class="img-missing-badge">Aguardando envio para a pasta img/</span>
+        <h4>${title}</h4>
+        <p><strong>Caminho relativo esperado:</strong> <code>${expectedPath}</code></p>
+        <p><strong>O que mostrar na captura:</strong> ${whatToShow}</p>
+        <p><strong>O que destacar/circular:</strong> ${whatToHighlight}</p>
+      `;
+
+      figureEl.replaceWith(fallbackBox);
+    }
+  </script>
+</body>
+</html>
